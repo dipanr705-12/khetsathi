@@ -10,7 +10,8 @@ KhetSathi helps farmers track their fields and receive **one clear, timed next s
 
 ## Key Features
 
-- **Simple Mobile-First Bengali UI**: Six large buttons (`কথা বলুন`, `আমার জমি`, `ফসলের সমস্যা`, `আবহাওয়া`, `জমির ইতিহাস`, `আমার তথ্য`) with Bengali speech recognition (`bn-IN`), Bengali text-to-speech, sample Bengali prompts, and a lightweight text fallback.
+- **12 Language Options**: Switch seamlessly between **বাংলা (Bengali)**, **English**, **हिन्दी (Hindi)**, **অসমীয়া (Assamese)**, **ଓଡ଼ିଆ (Odia)**, **தமிழ் (Tamil)**, **తెలుగు (Telugu)**, **मराठी (Marathi)**, **ગુજરાતી (Gujarati)**, **ಕನ್ನಡ (Kannada)**, **മലയാളം (Malayalam)**, and **ਪੰਜਾਬੀ (Punjabi)** — including voice input/playback locale switching.
+- **Simple Mobile-First UI**: Six large buttons (`কথা বলুন`, `আমার জমি`, `ফসলের সমস্যা`, `আবহাওয়া`, `জমির ইতিহাস`, `আমার তথ্য`) with speech recognition, text-to-speech, sample prompts, and a lightweight text fallback.
 - **Consent-Based Per-Farmer Memory (Geniffy)**: Server-side `GeniffyClient` keeps API keys off the client, retrieves a briefing before generating advice, saves confirmed farmer updates, and lets farmers view or delete their memory at any time.
 - **Safe, Timed Advice**: Avoids guessing pesticide treatments for uncertain crop problems (e.g., paddy leaf spots) and refers farmers to an agricultural extension worker.
 - **Cyclone & Weather Safety**: Displays official weather/cyclone warnings with links to IMD guidance, reminds farmers of flood-prone plots, and never encourages field visits during unsafe weather.

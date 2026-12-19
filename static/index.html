@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KhetSathi · ক্ষেতসাথী — বাংলায় কথা বলা ব্যক্তিগত কৃষি সহায়ক</title>
-  <meta name="description" content="KhetSathi (ক্ষেতসাথী) helps farmers track their fields in Bengali and receive one clear, timed next step with field history and cyclone safety." />
+  <title>KhetSathi · ক্ষেতসাথী — Personal Farm Assistant</title>
+  <meta name="description" content="KhetSathi (ক্ষেতসাথী) helps farmers track their fields in 12 languages and receive one clear, timed next step with field history and cyclone safety." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -28,7 +28,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Noto Sans Bengali", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Noto Sans Bengali", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
@@ -36,28 +36,64 @@
     header {
       background: linear-gradient(135deg, #14532d 0%, #1f7a44 100%);
       color: #fff;
-      padding: 18px 16px 16px;
+      padding: 16px 16px 16px;
       text-align: center;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
     header h1 {
       margin: 0;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       letter-spacing: 0.2px;
     }
     header p {
       margin: 4px 0 10px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       opacity: 0.94;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
     }
     .mode-badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 999px;
-      padding: 3px 12px;
+      padding: 4px 12px;
       font-size: 0.78rem;
       color: #fff;
+    }
+    .lang-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.82rem;
+      color: #fff;
+    }
+    .lang-picker select {
+      width: auto;
+      background: transparent;
+      color: #fff;
+      border: none;
+      padding: 3px 2px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-picker select:focus {
+      outline: none;
+      box-shadow: none;
+    }
+    .lang-picker select option {
+      color: var(--text);
+      background: #fff;
     }
     .container {
       max-width: 680px;
@@ -106,9 +142,7 @@
       font-family: inherit;
       font-weight: 600;
     }
-    .demo-actions button.cyclone-on {
-      background: var(--warn-border);
-    }
+    .demo-actions button.cyclone-on { background: var(--warn-border); }
     .demo-actions button.alt-btn {
       background: #fff;
       color: var(--green-dark);
@@ -137,7 +171,7 @@
       padding: 15px 10px;
       text-align: center;
       cursor: pointer;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--green-dark);
       box-shadow: var(--shadow);
@@ -154,7 +188,7 @@
     .big-btn small {
       display: block;
       font-weight: 400;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       margin-top: 3px;
       opacity: 0.85;
     }
@@ -165,27 +199,10 @@
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
-    .panel h2 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
-      color: var(--green-dark);
-    }
-    .panel h3 {
-      margin: 14px 0 6px;
-      font-size: 1.02rem;
-      color: var(--green-dark);
-    }
-    .muted {
-      color: var(--muted);
-      font-size: 0.86rem;
-      margin: 4px 0 10px;
-    }
-    label {
-      display: block;
-      font-weight: 600;
-      margin: 10px 0 4px;
-      font-size: 0.92rem;
-    }
+    .panel h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--green-dark); }
+    .panel h3 { margin: 14px 0 6px; font-size: 1.02rem; color: var(--green-dark); }
+    .muted { color: var(--muted); font-size: 0.86rem; margin: 4px 0 10px; }
+    label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 0.92rem; }
     .checkbox-row {
       display: flex;
       align-items: center;
@@ -193,10 +210,7 @@
       margin-top: 10px;
       font-size: 0.9rem;
     }
-    .checkbox-row input {
-      width: auto;
-      transform: scale(1.15);
-    }
+    .checkbox-row input { width: auto; transform: scale(1.15); }
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -212,12 +226,7 @@
       border-color: var(--green-mid);
       box-shadow: 0 0 0 3px rgba(31, 122, 68, 0.14);
     }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .chip {
       background: var(--green-light);
       color: var(--green-dark);
@@ -313,16 +322,8 @@
       text-align: center;
       font-size: 0.8rem;
     }
-    .stat-card strong {
-      display: block;
-      font-size: 1.25rem;
-      color: var(--green-dark);
-    }
-    .memory-item {
-      border-bottom: 1px solid #e5ece7;
-      padding: 10px 0;
-      font-size: 0.92rem;
-    }
+    .stat-card strong { display: block; font-size: 1.25rem; color: var(--green-dark); }
+    .memory-item { border-bottom: 1px solid #e5ece7; padding: 10px 0; font-size: 0.92rem; }
     .memory-item:last-child { border-bottom: none; }
     .tag {
       display: inline-block;
@@ -335,12 +336,7 @@
       margin-right: 6px;
     }
     .tag.warn { background: #ffedd5; color: #9a3412; }
-    footer {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 12px;
-    }
+    footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 12px; }
     footer a { color: var(--green-dark); }
     .hidden { display: none; }
     hr { border: none; border-top: 1px solid #e5ece7; margin: 16px 0; }
@@ -348,9 +344,15 @@
 </head>
 <body>
   <header>
-    <h1>ক্ষেতসাথী · KhetSathi</h1>
-    <p>বাংলায় কথা বলা আপনার ব্যক্তিগত কৃষি সহায়ক</p>
-    <span id="mode-badge" class="mode-badge">চালু হচ্ছে...</span>
+    <h1 id="hdr-title">ক্ষেতসাথী · KhetSathi</h1>
+    <p id="hdr-subtitle">বাংলায় কথা বলা আপনার ব্যক্তিগত কৃষি সহায়ক</p>
+    <div class="header-meta">
+      <span id="mode-badge" class="mode-badge">চালু হচ্ছে...</span>
+      <label class="lang-picker" for="lang-select">
+        <span>🌐</span>
+        <select id="lang-select" aria-label="Language"></select>
+      </label>
+    </div>
   </header>
 
   <div class="container">
@@ -358,136 +360,132 @@
     <div id="toast" class="toast hidden"></div>
 
     <div class="demo-bar">
-      <div class="demo-bar-title">৩ মিনিটের ডেমো (রতন · Ratan):</div>
+      <div id="demo-title" class="demo-bar-title"></div>
       <div class="demo-actions">
-        <button id="btn-seed" onclick="seedRatan()">১. রতনের জমি সেট করুন</button>
-        <button class="alt-btn" onclick="openFollowUpDemo()">২. ইতিহাস ও ফলো-আপ</button>
-        <button id="btn-cyclone" onclick="toggleCyclone()">ঘূর্ণিঝড় সতর্কতা: বন্ধ</button>
+        <button id="btn-seed" onclick="seedRatan()"></button>
+        <button id="btn-followup-demo" class="alt-btn" onclick="openFollowUpDemo()"></button>
+        <button id="btn-cyclone" onclick="toggleCyclone()"></button>
       </div>
     </div>
 
     <div class="grid-buttons">
       <button class="big-btn active" data-tab="speak" onclick="showTab('speak', this)">
-        🎤 কথা বলুন
-        <small>Speak in Bengali</small>
+        <span id="nav-speak"></span>
+        <small>Speak in your language</small>
       </button>
       <button class="big-btn" data-tab="fields" onclick="showTab('fields', this)">
-        🌾 আমার জমি
+        <span id="nav-fields"></span>
         <small>View fields</small>
       </button>
       <button class="big-btn" data-tab="problem" onclick="showTab('problem', this)">
-        🍃 ফসলের সমস্যা
+        <span id="nav-problem"></span>
         <small>Report a crop problem</small>
       </button>
       <button class="big-btn" data-tab="weather" onclick="showTab('weather', this)">
-        🌦️ আবহাওয়া
+        <span id="nav-weather"></span>
         <small>Check weather warnings</small>
       </button>
       <button class="big-btn" data-tab="history" onclick="showTab('history', this)">
-        📜 জমির ইতিহাস
+        <span id="nav-history"></span>
         <small>View field history</small>
       </button>
       <button class="big-btn" data-tab="memory" onclick="showTab('memory', this)">
-        🔒 আমার তথ্য
+        <span id="nav-memory"></span>
         <small>Manage or delete memory</small>
       </button>
     </div>
 
     <!-- Speak / Report Problem Panel -->
     <div id="tab-speak" class="panel">
-      <h2 id="speak-heading">বাংলায় কথা বলুন বা লিখুন</h2>
-      <p id="speak-subtitle" class="muted">মাইক্রোফোনে চাপ দিয়ে বাংলায় আপনার সমস্যার কথা বলুন অথবা নিচে লিখুন।</p>
+      <h2 id="speak-heading"></h2>
+      <p id="speak-subtitle" class="muted"></p>
 
-      <label for="problem-field">জমি নির্বাচন করুন</label>
+      <label id="lbl-select-field" for="problem-field"></label>
       <select id="problem-field"></select>
 
-      <button id="mic-btn" class="mic-btn" onclick="startVoiceInput()">🎤 মাইক্রোফোনে বলুন (বাংলা)</button>
+      <button id="mic-btn" class="mic-btn" onclick="startVoiceInput()"></button>
       <div id="voice-status" class="muted hidden"></div>
 
-      <label for="problem-text">আপনার সমস্যা</label>
-      <textarea id="problem-text" rows="3" placeholder="যেমন: আমার ধানের পাতায় বাদামি দাগ দেখা যাচ্ছে। কী করব?"></textarea>
+      <label id="lbl-problem-text" for="problem-text"></label>
+      <textarea id="problem-text" rows="3"></textarea>
 
-      <div class="chip-row">
-        <button type="button" class="chip" onclick="useSamplePrompt('আমার ধানের পাতায় বাদামি দাগ দেখা যাচ্ছে। কী করব?')">পাতায় বাদামি দাগ</button>
-        <button type="button" class="chip" onclick="useSamplePrompt('জমিতে বৃষ্টির জল জমে আছে। এখন কী করব?')">জমিতে জল জমেছে</button>
-        <button type="button" class="chip" onclick="useSamplePrompt('ধানের চারা হলুদ হয়ে যাচ্ছে।')">চারা হলুদ হচ্ছে</button>
-      </div>
+      <div id="prompt-chips" class="chip-row"></div>
 
-      <button class="primary-btn" onclick="submitProblem()">পরামর্শ নিন</button>
+      <button id="btn-get-advice" class="primary-btn" onclick="submitProblem()"></button>
       <div id="advice-output" class="hidden"></div>
     </div>
 
     <!-- Fields Panel -->
     <div id="tab-fields" class="panel hidden">
-      <h2>আমার জমি</h2>
+      <h2 id="fields-heading"></h2>
       <div id="fields-list"></div>
       <hr />
-      <h3>নতুন জমি যোগ করুন</h3>
-      <label for="new-field-name">জমির নাম</label>
-      <input id="new-field-name" placeholder="যেমন: উত্তর পাড়ার ধান জমি" />
-      <label for="new-crop">ফসল</label>
+      <h3 id="add-field-heading"></h3>
+      <label id="lbl-field-name" for="new-field-name"></label>
+      <input id="new-field-name" />
+      <label id="lbl-crop" for="new-crop"></label>
       <input id="new-crop" value="ধান (Paddy)" />
-      <label for="new-sowing">বপনের তারিখ</label>
+      <label id="lbl-sowing" for="new-sowing"></label>
       <input id="new-sowing" type="date" value="2026-07-10" />
-      <label for="new-soil">মাটির ধরন</label>
-      <input id="new-soil" value="দোআঁশ মাটি (Loamy)" />
-      <label for="new-damage">আগের কোনো ক্ষতি (যদি থাকে)</label>
-      <input id="new-damage" placeholder="যেমন: গত বছর ঘূর্ণিঝড়ে আংশিক জল জমেছিল" />
+      <label id="lbl-soil" for="new-soil"></label>
+      <input id="new-soil" value="Loamy" />
+      <label id="lbl-damage" for="new-damage"></label>
+      <input id="new-damage" />
       <label class="checkbox-row">
         <input id="new-flood-prone" type="checkbox" />
-        <span>এই জমিতে আগে জল জমেছিল (বন্যাপ্রবণ)</span>
+        <span id="lbl-flood-prone"></span>
       </label>
       <label class="checkbox-row">
         <input id="consent-check" type="checkbox" checked />
-        <span>আমি আমার জমির তথ্য সংরক্ষণে সম্মতি দিচ্ছি</span>
+        <span id="lbl-consent"></span>
       </label>
-      <button class="primary-btn" onclick="addField()">সম্মতিসহ জমি সংরক্ষণ করুন</button>
+      <button id="btn-save-field" class="primary-btn" onclick="addField()"></button>
     </div>
 
     <!-- Weather Panel -->
     <div id="tab-weather" class="panel hidden">
-      <h2>আবহাওয়া ও ঘূর্ণিঝড় সতর্কতা</h2>
-      <div id="weather-output">লোড হচ্ছে...</div>
+      <h2 id="weather-heading"></h2>
+      <div id="weather-output"></div>
       <hr />
-      <h3>ঝড়-পরবর্তী তথ্য জানান</h3>
-      <label for="cyclone-field">জমি নির্বাচন করুন</label>
+      <h3 id="cyclone-form-heading"></h3>
+      <label id="lbl-cyclone-field" for="cyclone-field"></label>
       <select id="cyclone-field"></select>
-      <label for="cyclone-water">জমিতে জল জমে আছে?</label>
+      <label id="lbl-cyclone-water" for="cyclone-water"></label>
       <select id="cyclone-water">
-        <option value="false">না</option>
-        <option value="true">হ্যাঁ, জল জমে আছে</option>
+        <option id="opt-water-no" value="false"></option>
+        <option id="opt-water-yes" value="true"></option>
       </select>
-      <label for="cyclone-damage">ফসলের ক্ষতির অবস্থা</label>
+      <label id="lbl-cyclone-damage" for="cyclone-damage"></label>
       <select id="cyclone-damage">
-        <option value="none">কোনো ক্ষতি হয়নি</option>
-        <option value="partial">আংশিক ক্ষতি</option>
-        <option value="severe">বেশি ক্ষতি</option>
+        <option id="opt-dmg-none" value="none"></option>
+        <option id="opt-dmg-partial" value="partial"></option>
+        <option id="opt-dmg-severe" value="severe"></option>
       </select>
-      <label for="cyclone-notes">অতিরিক্ত নোট (ঐচ্ছিক)</label>
-      <input id="cyclone-notes" placeholder="যেমন: পূর্ব পাশের আলে জল জমেছে" />
-      <button class="primary-btn" onclick="submitCycloneReport()">ঝড়-পরবর্তী তথ্য সংরক্ষণ করুন</button>
+      <label id="lbl-cyclone-notes" for="cyclone-notes"></label>
+      <input id="cyclone-notes" />
+      <button id="btn-save-cyclone" class="primary-btn" onclick="submitCycloneReport()"></button>
     </div>
 
     <!-- History & Follow-up Panel -->
     <div id="tab-history" class="panel hidden">
-      <h2>জমির ইতিহাস ও ফলো-আপ</h2>
+      <h2 id="history-heading"></h2>
       <div id="briefing-stats" class="stats-grid"></div>
       <div id="followup-box" class="warn-box hidden"></div>
       <div id="followup-advice" class="advice-box hidden"></div>
-      <h3>সাম্প্রতিক রেকর্ড</h3>
+      <h3 id="recent-heading"></h3>
       <div id="history-output"></div>
     </div>
 
     <!-- Memory Management Panel -->
     <div id="tab-memory" class="panel hidden">
-      <h2>আমার তথ্য (Geniffy Memory)</h2>
-      <p class="muted">আপনার সম্মতিতে সংরক্ষিত সব তথ্য এখানে দেখতে বা মুছে ফেলতে পারেন।</p>
+      <h2 id="memory-heading"></h2>
+      <p id="memory-subtitle" class="muted"></p>
       <div id="memory-list"></div>
-      <button class="danger-btn" onclick="deleteAllMemory()">সব তথ্য মুছে ফেলুন</button>
+      <button id="btn-delete-all" class="danger-btn" onclick="deleteAllMemory()"></button>
     </div>
 
     <footer>
-      Studio1 Buildathon · PS-04 · Agriculture ·
+      Studio1 Buildathon · PS-04 · Agriculture · 12 Languages ·
       <a href="https://github.com/dipanr705-12/khetsathi" target="_blank" rel="noopener">GitHub Source</a>
     </footer>
   </div>
@@ -496,9 +494,790 @@
     const FARMER_ID = "ratan";
     const STORAGE_PREFIX = "khetsathi_space_";
     const CYCLONE_KEY = "khetsathi_demo_cyclone";
+    const LANG_KEY = "khetsathi_lang";
+
+    /* ---------- 12 Language Packs ---------- */
+    const I18N = {
+      bn: {
+        name: "বাংলা (Bengali)", speechLang: "bn-IN",
+        appTitle: "ক্ষেতসাথী · KhetSathi",
+        subtitle: "বাংলায় কথা বলা আপনার ব্যক্তিগত কৃষি সহায়ক",
+        modeLocal: "লাইভ ওয়েব অ্যাপ · ব্রাউজার মেমোরি মোড",
+        modeServer: "লাইভ FastAPI সার্ভার সংযুক্ত",
+        demoTitle: "৩ মিনিটের ডেমো (রতন · Ratan):",
+        btnSeed: "১. রতনের জমি সেট করুন",
+        btnFollowUpDemo: "২. ইতিহাস ও ফলো-আপ",
+        btnCycloneOff: "ঘূর্ণিঝড় সতর্কতা: বন্ধ",
+        btnCycloneOn: "ঘূর্ণিঝড় সতর্কতা: চালু",
+        navSpeak: "🎤 কথা বলুন", navFields: "🌾 আমার জমি", navProblem: "🍃 ফসলের সমস্যা",
+        navWeather: "🌦️ আবহাওয়া", navHistory: "📜 জমির ইতিহাস", navMemory: "🔒 আমার তথ্য",
+        speakHeading: "বাংলায় কথা বলুন বা লিখুন",
+        speakSub: "মাইক্রোফোনে চাপ দিয়ে বাংলায় আপনার সমস্যার কথা বলুন অথবা নিচে লিখুন।",
+        probHeading: "ফসলের সমস্যা জানান",
+        probSub: "জমি বেছে নিয়ে সমস্যার বিবরণ দিন—অ্যাপ পুরোনো রেকর্ড ও আবহাওয়া দেখে একটি সময়মতো পরামর্শ দেবে।",
+        lblSelectField: "জমি নির্বাচন করুন",
+        micBtn: "🎤 মাইক্রোফোনে বলুন",
+        micListening: "🔴 শুনছি... এখন বলুন",
+        micUnsupported: "এই ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়। অনুগ্রহ করে নিচে লিখুন বা নমুনা বাটন চাপুন।",
+        micHint: "কথা বলা শেষ হলে লেখাটি নিচের ঘরে চলে আসবে।",
+        micCaptured: "আপনার কথা নেওয়া হয়েছে। এখন পরামর্শ বাটনে চাপুন।",
+        micError: "ভয়েস শোনা যায়নি। নিচে লিখেও সমস্যা জানাতে পারেন।",
+        lblProblem: "আপনার সমস্যা",
+        probPlaceholder: "যেমন: আমার ধানের পাতায় বাদামি দাগ দেখা যাচ্ছে। কী করব?",
+        btnAdvice: "পরামর্শ নিন",
+        btnListen: "🔊 আবার শুনুন",
+        btnViewHistory: "📜 ইতিহাস ও ফলো-আপ দেখুন",
+        adviceLabel: "পরামর্শ:", actionLabel: "পরবর্তী পদক্ষেপ:", followUpDays: "{d} দিন পর আবার জিজ্ঞাসা করা হবে।",
+        fieldsHeading: "আমার জমি", addFieldHeading: "নতুন জমি যোগ করুন",
+        noFields: "এখনও কোনো জমি যোগ করা হয়নি। ডেমো বাটন চাপুন বা নিচের ফর্ম পূরণ করুন।",
+        lblFieldName: "জমির নাম", phFieldName: "যেমন: উত্তর পাড়ার ধান জমি",
+        lblCrop: "ফসল", lblSowing: "বপনের তারিখ", lblSoil: "মাটির ধরন",
+        lblDamage: "আগের কোনো ক্ষতি (যদি থাকে)", phDamage: "যেমন: গত বছর ঘূর্ণিঝড়ে আংশিক জল জমেছিল",
+        lblFlood: "এই জমিতে আগে জল জমেছিল (বন্যাপ্রবণ)",
+        lblConsent: "আমি আমার জমির তথ্য সংরক্ষণে সম্মতি দিচ্ছি",
+        btnSaveField: "সম্মতিসহ জমি সংরক্ষণ করুন",
+        floodBadge: "আগে প্লাবিত", cropLabel: "ফসল", soilLabel: "মাটি", sowingLabel: "বপনের তারিখ",
+        prevDamageLabel: "আগের ক্ষতি", none: "নেই",
+        weatherHeading: "আবহাওয়া ও ঘূর্ণিঝড় সতর্কতা", cycloneFormHeading: "ঝড়-পরবর্তী তথ্য জানান",
+        lblWater: "জমিতে জল জমে আছে?", optNo: "না", optYes: "হ্যাঁ, জল জমে আছে",
+        lblDmgLevel: "ফসলের ক্ষতির অবস্থা", dmgNone: "কোনো ক্ষতি হয়নি", dmgPartial: "আংশিক ক্ষতি", dmgSevere: "বেশি ক্ষতি",
+        lblNotes: "অতিরিক্ত নোট (ঐচ্ছিক)", phNotes: "যেমন: পূর্ব পাশের আলে জল জমেছে",
+        btnSaveCyclone: "ঝড়-পরবর্তী তথ্য সংরক্ষণ করুন",
+        tempLabel: "তাপমাত্রা", rainLabel: "বৃষ্টির সম্ভাবনা",
+        historyHeading: "জমির ইতিহাস ও ফলো-আপ", recentHeading: "সাম্প্রতিক রেকর্ড",
+        statFields: "জমি", statReports: "সমস্যা রিপোর্ট", statFollowUps: "ফলো-আপ",
+        fuBoxTitle: "ফলো-আপ প্রশ্ন (Geniffy মেমোরি থেকে):", prevReportLabel: "আগের রিপোর্ট",
+        btnDec: "✅ কমেছে", btnInc: "⚠️ বেড়েছে", btnSame: "➖ একই আছে",
+        fuAdviceTitle: "পরবর্তী পরামর্শ:", fuActionTitle: "পদক্ষেপ:",
+        noReports: "কোনো পুরোনো রিপোর্ট নেই। 'কথা বলুন' বাটনে গিয়ে একটি সমস্যা জানান।",
+        memoryHeading: "আমার তথ্য (Geniffy Memory)",
+        memorySub: "আপনার সম্মতিতে সংরক্ষিত সব তথ্য এখানে দেখতে বা মুছে ফেলতে পারেন।",
+        noMemory: "কোনো সংরক্ষিত তথ্য নেই।", btnDeleteOne: "এই তথ্য মুছুন", btnDeleteAll: "সব তথ্য মুছে ফেলুন",
+        confirmDeleteAll: "আপনি কি নিশ্চিত যে সব তথ্য মুছে ফেলতে চান?",
+        toastSeeded: "রতনের প্রোফাইল ও ধানের জমি সেট করা হয়েছে!",
+        toastCycOn: "ঘূর্ণিঝড় সতর্কতা চালু হয়েছে।", toastCycOff: "ঘূর্ণিঝড় সতর্কতা বন্ধ হয়েছে।",
+        toastConsent: "তথ্য সংরক্ষণের জন্য সম্মতি টিক দিন।", toastFieldSaved: "সম্মতিসহ জমি সংরক্ষণ করা হয়েছে!",
+        toastNeedProblem: "অনুগ্রহ করে সমস্যাটি লিখুন বা মাইক্রোফোনে বলুন।",
+        toastCycSaved: "ঝড়-পরবর্তী জমির তথ্য সংরক্ষণ করা হয়েছে।",
+        toastMemDeleted: "নির্বাচিত তথ্য মুছে ফেলা হয়েছে।", toastAllDeleted: "সব সংরক্ষিত তথ্য মুছে ফেলা হয়েছে।",
+        cycloneBannerTitle: "⚠️ ঘূর্ণিঝড়ের সরকারি সতর্কতা:",
+        weatherNormal: "{dist} এলাকায় আজ আবহাওয়া স্বাভাবিক। বিকেলে হালকা মেঘ থাকতে পারে।",
+        weatherCyclone: "{dist} এলাকায় ঘূর্ণিঝড়ের সরকারি সতর্কতা জারি হয়েছে।{flood} দুর্যোগের সময় মাঠে যাবেন না।",
+        weatherFloodNote: " আপনার আগে প্লাবিত জমি ({fields}) নিয়ে সতর্ক থাকুন।",
+        imdWarn: "সরকারি আবহাওয়া সতর্কতা দেখুন (IMD)", imdNorm: "সরকারি আবহাওয়া পূর্বাভাস (IMD)",
+        fuLeafQ: "দশ দিন আগে আপনি পাতায় দাগের কথা বলেছিলেন। এখন দাগ কমেছে, নাকি বেড়েছে?",
+        fuGenQ: "আগে আপনি জমির সমস্যার কথা বলেছিলেন। এখন কি তা কমেছে, নাকি বেড়েছে?",
+        tagReport: "সমস্যা", tagFollowUp: "ফলো-আপ", tagCyclone: "ঝড়-পরবর্তী", tagField: "জমি",
+        waterYes: "হ্যাঁ", waterNo: "না", standingWaterLbl: "জল জমেছে", damageLbl: "ক্ষতি", outcomeLbl: "ফলাফল",
+        prompts: [
+          { label: "পাতায় বাদামি দাগ", text: "আমার ধানের পাতায় বাদামি দাগ দেখা যাচ্ছে। কী করব?" },
+          { label: "জমিতে জল জমেছে", text: "জমিতে বৃষ্টির জল জমে আছে। এখন কী করব?" },
+          { label: "চারা হলুদ হচ্ছে", text: "ধানের চারা হলুদ হয়ে যাচ্ছে।" }
+        ],
+        advice: {
+          unsafe: "এখন আপনার এলাকায় ঘূর্ণিঝড়/দুর্যোগের সতর্কতা রয়েছে। দয়া করে এখন মাঠে যাবেন না এবং নিরাপদ স্থানে থাকুন।",
+          unsafeAct: "আবহাওয়া স্বাভাবিক হলে তবেই জমির অবস্থা দেখুন।",
+          leaf: "পাতায় দাগের একাধিক কারণ থাকতে পারে, তাই অনুমান করে কোনো কীটনাশক দেবেন না। আজ বিকেলে আক্রান্ত পাতার ছবি তুলে কৃষি সহায়ককে দেখান।",
+          leafAct: "আজ বিকেলে আক্রান্ত পাতার ছবি তুলে কৃষি সহায়ককে দেখান।",
+          water: "জমিতে জমে থাকা জল ধীরে ধীরে বের করার ব্যবস্থা করুন। আবহাওয়া নিরাপদ থাকলে কাল সকালে আলের মুখ পরীক্ষা করুন।",
+          waterAct: "কাল সকালে জমির আলের জল নিকাশি নালা পরীক্ষা করুন।",
+          gen: "সমস্যাটি নিশ্চিত করতে অনুমান করে ওষুধ দেবেন না। আগামীকাল সকালে জমির আক্রান্ত অংশের ছবি তুলে স্থানীয় কৃষি সহায়কের সাথে কথা বলুন।",
+          genAct: "আগামীকাল সকালে ছবি তুলে কৃষি সহায়কের সাথে কথা বলুন।",
+          fuDec: "ভালো খবর! আপনার জমির অবস্থা উন্নতির দিকে। আগামী ৭ দিন জমিতে জল ও নতুন পাতা নজরদারিতে রাখুন।",
+          fuDecAct: "৭ দিন পর আবার জমির নতুন পাতা পরীক্ষা করুন।",
+          fuInc: "দাগ বা সমস্যা বেড়েছে বলে অনুমান করে কোনো ওষুধ দেবেন না। আজই আক্রান্ত পাতার ছবি ও নমুনা নিয়ে স্থানীয় কৃষি সহায়কের কাছে যান।",
+          fuIncAct: "আজই কৃষি সহায়কের সাথে দেখা করে পরামর্শ নিন।",
+          fuSame: "অবস্থা একই থাকলে আগামী ৩ দিন পর্যবেক্ষণ করুন এবং প্রয়োজনে কৃষি সহায়কের পরামর্শ নিন।",
+          fuSameAct: "৩ দিন পর আবার অবস্থা দেখে জানান।"
+        }
+      },
+
+      en: {
+        name: "English", speechLang: "en-IN",
+        appTitle: "KhetSathi · ক্ষেতসাথী",
+        subtitle: "Your personal voice-first farm assistant",
+        modeLocal: "Live Web App · Browser Memory Mode",
+        modeServer: "Live FastAPI Server Connected",
+        demoTitle: "3-Minute Demo (Ratan):",
+        btnSeed: "1. Set up Ratan's field",
+        btnFollowUpDemo: "2. History & follow-up",
+        btnCycloneOff: "Cyclone warning: Off",
+        btnCycloneOn: "Cyclone warning: On",
+        navSpeak: "🎤 Speak", navFields: "🌾 My Fields", navProblem: "🍃 Crop Problem",
+        navWeather: "🌦️ Weather", navHistory: "📜 Field History", navMemory: "🔒 My Data",
+        speakHeading: "Speak or type in English",
+        speakSub: "Tap the microphone to describe your crop problem or type below.",
+        probHeading: "Report a crop problem",
+        probSub: "Select a field and describe the issue—KhetSathi checks history and weather before giving one timed step.",
+        lblSelectField: "Select field",
+        micBtn: "🎤 Speak with Microphone",
+        micListening: "🔴 Listening... speak now",
+        micUnsupported: "Voice input is not supported in this browser. Please type below or tap a sample chip.",
+        micHint: "Your words will appear in the box below when you finish speaking.",
+        micCaptured: "Voice captured! Now tap Get Advice.",
+        micError: "Could not hear speech. You can type your problem below.",
+        lblProblem: "Your problem",
+        probPlaceholder: "e.g., There are brown spots on my paddy leaves. What should I do?",
+        btnAdvice: "Get Advice", btnListen: "🔊 Listen again", btnViewHistory: "📜 View history & follow-up",
+        adviceLabel: "Advice:", actionLabel: "Next timed step:", followUpDays: "We will follow up in {d} days.",
+        fieldsHeading: "My Fields", addFieldHeading: "Add a new field",
+        noFields: "No fields added yet. Tap the demo button above or fill the form below.",
+        lblFieldName: "Field name", phFieldName: "e.g., North Hamlet Paddy Field",
+        lblCrop: "Crop", lblSowing: "Sowing date", lblSoil: "Soil type",
+        lblDamage: "Earlier damage (if any)", phDamage: "e.g., Partial waterlogging during last year's cyclone",
+        lblFlood: "Previously flooded (flood-prone plot)",
+        lblConsent: "I consent to saving my field records",
+        btnSaveField: "Save field with consent",
+        floodBadge: "Flood-prone", cropLabel: "Crop", soilLabel: "Soil", sowingLabel: "Sowing date",
+        prevDamageLabel: "Earlier damage", none: "None",
+        weatherHeading: "Weather & Cyclone Warnings", cycloneFormHeading: "Post-storm field update",
+        lblWater: "Is standing water in the field?", optNo: "No", optYes: "Yes, water is standing",
+        lblDmgLevel: "Crop damage level", dmgNone: "No damage", dmgPartial: "Partial damage", dmgSevere: "Severe damage",
+        lblNotes: "Extra notes (optional)", phNotes: "e.g., Water pooled near east bund",
+        btnSaveCyclone: "Save post-storm update",
+        tempLabel: "Temperature", rainLabel: "Rain chance",
+        historyHeading: "Field History & Follow-up", recentHeading: "Recent records",
+        statFields: "Fields", statReports: "Reports", statFollowUps: "Follow-ups",
+        fuBoxTitle: "Follow-up question (from Geniffy memory):", prevReportLabel: "Earlier report",
+        btnDec: "✅ Decreased", btnInc: "⚠️ Increased", btnSame: "➖ Same",
+        fuAdviceTitle: "Next advice:", fuActionTitle: "Timed step:",
+        noReports: "No past reports yet. Go to Speak to report a crop issue.",
+        memoryHeading: "My Data (Geniffy Memory)",
+        memorySub: "View or delete any record saved with your consent.",
+        noMemory: "No saved records.", btnDeleteOne: "Delete this record", btnDeleteAll: "Delete all data",
+        confirmDeleteAll: "Are you sure you want to delete all saved data?",
+        toastSeeded: "Ratan's profile and paddy field are ready!",
+        toastCycOn: "Cyclone warning enabled.", toastCycOff: "Cyclone warning turned off.",
+        toastConsent: "Please tick consent before saving records.", toastFieldSaved: "Field saved with consent!",
+        toastNeedProblem: "Please type or speak your crop problem.",
+        toastCycSaved: "Post-storm field update saved.",
+        toastMemDeleted: "Selected record deleted.", toastAllDeleted: "All saved data deleted.",
+        cycloneBannerTitle: "⚠️ Official Cyclone Warning:",
+        weatherNormal: "Weather in {dist} is normal today. Light clouds expected in the afternoon.",
+        weatherCyclone: "Official cyclone warning active for {dist}.{flood} Do not visit fields during unsafe weather.",
+        weatherFloodNote: " Watch your previously flooded plot ({fields}).",
+        imdWarn: "View official warning (IMD)", imdNorm: "Official weather forecast (IMD)",
+        fuLeafQ: "Ten days ago you reported leaf spots. Have they decreased or increased?",
+        fuGenQ: "Earlier you reported a field problem. Has it decreased or increased?",
+        tagReport: "Report", tagFollowUp: "Follow-up", tagCyclone: "Post-storm", tagField: "Field",
+        waterYes: "Yes", waterNo: "No", standingWaterLbl: "Standing water", damageLbl: "Damage", outcomeLbl: "Outcome",
+        prompts: [
+          { label: "Brown leaf spots", text: "There are brown spots on my paddy leaves. What should I do?" },
+          { label: "Standing water", text: "Rainwater is standing in my field. What should I do?" },
+          { label: "Yellowing seedlings", text: "My paddy seedlings are turning yellow." }
+        ],
+        advice: {
+          unsafe: "An official severe weather warning is active in your area. Do not visit the field right now; stay in a safe place.",
+          unsafeAct: "Inspect the field only after official weather clearance.",
+          leaf: "Leaf spots can have several causes, so avoid guessing a pesticide. This afternoon, photograph the affected leaves and show them to an agricultural extension worker.",
+          leafAct: "This afternoon, photograph the affected leaves and show an extension worker.",
+          water: "Arrange to drain standing water gradually. If weather is safe, check the bund outlets tomorrow morning.",
+          waterAct: "Check the field bund drainage outlets tomorrow morning.",
+          gen: "Avoid guessing treatments. Tomorrow morning, take a photo of the affected crop and consult your local agricultural extension worker.",
+          genAct: "Tomorrow morning, photograph the crop and speak with an extension worker.",
+          fuDec: "Good news! Your crop condition is improving. Monitor water levels and new leaves for the next 7 days.",
+          fuDecAct: "Recheck new leaves again in 7 days.",
+          fuInc: "Since symptoms have increased, do not guess a pesticide. Visit your local agricultural extension worker today with photos and a sample.",
+          fuIncAct: "Visit your agricultural extension worker today.",
+          fuSame: "If unchanged, observe closely for the next 3 days and consult an agricultural extension worker if needed.",
+          fuSameAct: "Check again in 3 days and update us."
+        }
+      },
+
+      hi: {
+        name: "हिन्दी (Hindi)", speechLang: "hi-IN",
+        appTitle: "खेतसाथी · KhetSathi",
+        subtitle: "आपकी भाषा में बात करने वाला व्यक्तिगत कृषि सहायक",
+        modeLocal: "लाइव वेब ऐप · ब्राउज़र मेमोरी मोड",
+        modeServer: "लाइव FastAPI सर्वर कनेक्टेड",
+        demoTitle: "3 मिनट का डेमो (रतन · Ratan):",
+        btnSeed: "1. रतन का खेत सेट करें",
+        btnFollowUpDemo: "2. इतिहास और फॉलो-अप",
+        btnCycloneOff: "चक्रवात चेतावनी: बंद",
+        btnCycloneOn: "चक्रवात चेतावनी: चालू",
+        navSpeak: "🎤 बोलें", navFields: "🌾 मेरे खेत", navProblem: "🍃 फसल समस्या",
+        navWeather: "🌦️ मौसम", navHistory: "📜 खेत इतिहास", navMemory: "🔒 मेरा डेटा",
+        speakHeading: "हिन्दी में बोलें या लिखें",
+        speakSub: "माइक्रोफ़ोन दबाकर समस्या बोलें या नीचे लिखें।",
+        probHeading: "फसल की समस्या बताएं",
+        probSub: "खेत चुनकर समस्या बताएं—ऐप पुराना रिकॉर्ड और मौसम देखकर एक सटीक अगला कदम देगा।",
+        lblSelectField: "खेत चुनें",
+        micBtn: "🎤 माइक्रोफ़ोन में बोलें", micListening: "🔴 सुन रहा हूँ... बोलें",
+        micUnsupported: "इस ब्राउज़र में वॉइस इनपुट समर्थित नहीं है। कृपया नीचे लिखें।",
+        micHint: "बोलने के बाद आपका संदेश नीचे बॉक्स में दिखेगा।",
+        micCaptured: "आवाज़ दर्ज हो गई। अब 'सलाह लें' दबाएं।",
+        micError: "आवाज़ सुनाई नहीं दी। कृपया नीचे लिखें।",
+        lblProblem: "आपकी समस्या",
+        probPlaceholder: "जैसे: मेरे धान के पत्तों पर भूरे धब्बे दिख रहे हैं। क्या करूं?",
+        btnAdvice: "सलाह लें", btnListen: "🔊 फिर से सुनें", btnViewHistory: "📜 इतिहास और फॉलो-अप देखें",
+        adviceLabel: "सलाह:", actionLabel: "अगला कदम:", followUpDays: "{d} दिन बाद फिर पूछा जाएगा।",
+        fieldsHeading: "मेरे खेत", addFieldHeading: "नया खेत जोड़ें",
+        noFields: "अभी कोई खेत नहीं जोड़ा गया है। ऊपर डेमो बटन दबाएं या फॉर्म भरें।",
+        lblFieldName: "खेत का नाम", phFieldName: "जैसे: उत्तर टोला धान खेत",
+        lblCrop: "फसल", lblSowing: "बुआई की तारीख", lblSoil: "मिट्टी का प्रकार",
+        lblDamage: "पिछला नुकसान (यदि हो)", phDamage: "जैसे: पिछले साल तूफ़ान में जलभराव",
+        lblFlood: "यहाँ पहले पानी भरा था (बाढ़ संभावित)",
+        lblConsent: "मैं अपने खेत की जानकारी सहेजने की सहमति देता/देती हूँ",
+        btnSaveField: "सहमति के साथ खेत सहेजें",
+        floodBadge: "बाढ़ संभावित", cropLabel: "फसल", soilLabel: "मिट्टी", sowingLabel: "बुआई",
+        prevDamageLabel: "पिछला नुकसान", none: "नहीं",
+        weatherHeading: "मौसम और चक्रवात चेतावनी", cycloneFormHeading: "तूफ़ान के बाद की स्थिति",
+        lblWater: "खेत में पानी जमा है?", optNo: "नहीं", optYes: "हाँ, पानी जमा है",
+        lblDmgLevel: "फसल नुकसान", dmgNone: "कोई नुकसान नहीं", dmgPartial: "आंशिक नुकसान", dmgSevere: "गंभीर नुकसान",
+        lblNotes: "अतिरिक्त नोट (वैकल्पिक)", phNotes: "जैसे: पूर्वी मेड़ पर पानी जमा है",
+        btnSaveCyclone: "जानकारी सहेजें", tempLabel: "तापमान", rainLabel: "बारिश की संभावना",
+        historyHeading: "खेत इतिहास और फॉलो-अप", recentHeading: "हाल के रिकॉर्ड",
+        statFields: "खेत", statReports: "रिपोर्ट", statFollowUps: "फॉलो-अप",
+        fuBoxTitle: "फॉलो-अप सवाल (Geniffy मेमोरी से):", prevReportLabel: "पिछली रिपोर्ट",
+        btnDec: "✅ कम हुआ", btnInc: "⚠️ बढ़ा", btnSame: "➖ वैसा ही",
+        fuAdviceTitle: "अगली सलाह:", fuActionTitle: "कदम:",
+        noReports: "अभी कोई पुरानी रिपोर्ट नहीं है।",
+        memoryHeading: "मेरा डेटा (Geniffy Memory)", memorySub: "सहेजी गई जानकारी देखें या हटाएं।",
+        noMemory: "कोई डेटा सहेजा नहीं गया।", btnDeleteOne: "इसे हटाएं", btnDeleteAll: "सारा डेटा हटाएं",
+        confirmDeleteAll: "क्या आप सारा डेटा हटाना चाहते हैं?",
+        toastSeeded: "रतन का प्रोफ़ाइल और धान का खेत तैयार है!",
+        toastCycOn: "चक्रवात चेतावनी चालू हुई।", toastCycOff: "चक्रवात चेतावनी बंद हुई।",
+        toastConsent: "कृपया सहमति चुनें।", toastFieldSaved: "खेत सहेजा गया!",
+        toastNeedProblem: "कृपया समस्या लिखें या बोलें।", toastCycSaved: "तूफ़ान के बाद की जानकारी सहेजी गई।",
+        toastMemDeleted: "चयनित रिकॉर्ड हटाया गया।", toastAllDeleted: "सारा डेटा हटाया गया।",
+        cycloneBannerTitle: "⚠️ आधिकारिक चक्रवात चेतावनी:",
+        weatherNormal: "{dist} में आज मौसम सामान्य है। दोपहर में हल्के बादल रह सकते हैं।",
+        weatherCyclone: "{dist} में चक्रवात की आधिकारिक चेतावनी जारी है।{flood} खराब मौसम में खेत न जाएं।",
+        weatherFloodNote: " पहले जलभराव वाले खेत ({fields}) पर ध्यान रखें।",
+        imdWarn: "आधिकारिक चेतावनी देखें (IMD)", imdNorm: "आधिकारिक मौसम पूर्वानुमान (IMD)",
+        fuLeafQ: "दस दिन पहले आपने पत्तों पर धब्बों की बात की थी। अब वे कम हुए या बढ़े?",
+        fuGenQ: "पहले आपने खेत की समस्या बताई थी। अब वह कम हुई या बढ़ी?",
+        tagReport: "समस्या", tagFollowUp: "फॉलो-अप", tagCyclone: "तूफ़ान बाद", tagField: "खेत",
+        waterYes: "हाँ", waterNo: "नहीं", standingWaterLbl: "पानी जमा", damageLbl: "नुकसान", outcomeLbl: "स्थिति",
+        prompts: [
+          { label: "पत्तों पर भूरे धब्बे", text: "मेरे धान के पत्तों पर भूरे धब्बे दिख रहे हैं। क्या करूं?" },
+          { label: "खेत में पानी जमा", text: "खेत में बारिश का पानी जमा है। अब क्या करूं?" },
+          { label: "पौधे पीले पड़ रहे हैं", text: "धान की पौध पीली हो रही है।" }
+        ],
+        advice: {
+          unsafe: "आपके क्षेत्र में गंभीर मौसम/चक्रवात की चेतावनी है। कृपया अभी खेत न जाएं और सुरक्षित स्थान पर रहें।",
+          unsafeAct: "मौसम सामान्य होने पर ही खेत देखें।",
+          leaf: "पत्तों पर धब्बों के कई कारण हो सकते हैं, इसलिए अंदाज़े से कीटनाशक न डालें। आज दोपहर प्रभावित पत्तों की फोटो लेकर कृषि सहायक को दिखाएं।",
+          leafAct: "आज दोपहर पत्तों की फोटो लेकर कृषि सहायक को दिखाएं।",
+          water: "जमे हुए पानी को धीरे-धीरे निकालने की व्यवस्था करें। मौसम सुरक्षित होने पर कल सुबह मेड़ की निकासी जांचें।",
+          waterAct: "कल सुबह जल निकासी नाली जांचें।",
+          gen: "अंदाज़े से दवा न डालें। कल सुबह फसल की फोटो लेकर स्थानीय कृषि सहायक से बात करें।",
+          genAct: "कल सुबह फोटो लेकर कृषि सहायक से मिलें।",
+          fuDec: "अच्छी खबर! फसल की स्थिति सुधर रही है। अगले 7 दिन पानी और नई पत्तियों पर नज़र रखें।",
+          fuDecAct: "7 दिन बाद फिर नई पत्तियां जांचें।",
+          fuInc: "समस्या बढ़ने पर अंदाज़े से दवा न डालें। आज ही फोटो और नमूने के साथ कृषि सहायक से मिलें।",
+          fuIncAct: "आज ही कृषि सहायक से सलाह लें।",
+          fuSame: "स्थिति वही रहने पर अगले 3 दिन ध्यान दें और ज़रूरत पर कृषि सहायक से मिलें।",
+          fuSameAct: "3 दिन बाद फिर अपडेट दें।"
+        }
+      },
+
+      as: {
+        name: "অসমীয়া (Assamese)", speechLang: "as-IN",
+        appTitle: "খেতসাথী · KhetSathi",
+        subtitle: "আপোনাৰ ব্যক্তিগত কৃষি সহায়ক",
+        modeLocal: "লাইভ ৱেব এপ · ব্ৰাউজাৰ মেম'ৰী",
+        modeServer: "লাইভ FastAPI চাৰ্ভাৰ সংযুক্ত",
+        demoTitle: "৩ মিনিটৰ ডেম' (ৰতন):",
+        btnSeed: "১. ৰতনৰ পথাৰ ছেট কৰক",
+        btnFollowUpDemo: "২. ইতিহাস আৰু ফ'ল-আপ",
+        btnCycloneOff: "ঘূৰ্ণী বতাহ সতৰ্কতা: বন্ধ",
+        btnCycloneOn: "ঘূৰ্ণী বতাহ সতৰ্কতা: চালু",
+        navSpeak: "🎤 কওক", navFields: "🌾 মোৰ পথাৰ", navProblem: "🍃 শস্যৰ সমস্যা",
+        navWeather: "🌦️ বতৰ", navHistory: "📜 পথাৰৰ ইতিহাস", navMemory: "🔒 মোৰ তথ্য",
+        speakHeading: "অসমীয়াত কওক বা লিখক",
+        speakSub: "মাইক্ৰ'ফোনত চাপি সমস্যা জনাওক বা তলত লিখক।",
+        probHeading: "শস্যৰ সমস্যা জনাওক", probSub: "পথাৰ বাছি সমস্যা লিখক—এপে এটা স্পষ্ট পৰৱৰ্তী পদক্ষেপ দিব।",
+        lblSelectField: "পথাৰ বাছক", micBtn: "🎤 মাইক্ৰ'ফোনত কওক",
+        lblProblem: "আপোনাৰ সমস্যা", probPlaceholder: "যেনে: মোৰ ধানৰ পাতত মুগা দাগ দেখা গৈছে। কি কৰিম?",
+        btnAdvice: "পৰামৰ্শ লওক", btnListen: "🔊 পুনৰ শুনক", btnViewHistory: "📜 ইতিহাস চাওক",
+        adviceLabel: "পৰামৰ্শ:", actionLabel: "পৰৱৰ্তী পদক্ষেপ:", followUpDays: "{d} দিনৰ পাছত পুনৰ সোধা হ'ব।",
+        fieldsHeading: "মোৰ পথাৰ", addFieldHeading: "নতুন পথাৰ যোগ কৰক",
+        lblFieldName: "পথাৰৰ নাম", lblCrop: "শস্য", lblSowing: "সিঁচাৰ তাৰিখ", lblSoil: "মাটিৰ ধৰণ",
+        lblDamage: "আগৰ ক্ষতি", lblFlood: "আগতে বানপানী হৈছিল",
+        lblConsent: "মই মোৰ পথাৰৰ তথ্য সংৰক্ষণত সন্মতি দিছো", btnSaveField: "সন্মতিসহ সংৰক্ষণ কৰক",
+        weatherHeading: "বতৰ আৰু ঘূৰ্ণী বতাহ সতৰ্কতা", cycloneFormHeading: "ধুমুহাৰ পাছৰ তথ্য",
+        lblWater: "পথাৰত পানী জমি আছেনে?", optNo: "নাই", optYes: "হয়, পানী জমি আছে",
+        lblDmgLevel: "শস্যৰ ক্ষতি", dmgNone: "ক্ষতি হোৱা নাই", dmgPartial: "আংশিক ক্ষতি", dmgSevere: "বেছি ক্ষতি",
+        lblNotes: "অতিৰিক্ত টোকা", btnSaveCyclone: "তথ্য সংৰক্ষণ কৰক",
+        historyHeading: "পথাৰৰ ইতিহাস আৰু ফ'ল-আপ", recentHeading: "শেহতীয়া ৰেকৰ্ড",
+        statFields: "পথাৰ", statReports: "ৰিপ'ৰ্ট", statFollowUps: "ফ'ল-আপ",
+        btnDec: "✅ কমিছে", btnInc: "⚠️ বাঢ়িছে", btnSame: "➖ একে আছে",
+        memoryHeading: "মোৰ তথ্য (Geniffy Memory)", btnDeleteOne: "মচি দিয়ক", btnDeleteAll: "সকলো মচি দিয়ক",
+        toastSeeded: "ৰতনৰ পথাৰ ছেট কৰা হৈছে!", toastCycOn: "সতৰ্কতা চালু হ'ল।", toastCycOff: "সতৰ্কতা বন্ধ হ'ল।",
+        cycloneBannerTitle: "⚠️ চৰকাৰী ঘূৰ্ণী বতাহ সতৰ্কতা:",
+        weatherNormal: "{dist} অঞ্চলত আজি বতৰ স্বাভাৱিক।",
+        weatherCyclone: "{dist} অঞ্চলত ঘূৰ্ণী বতাহৰ সতৰ্কতা জাৰি হৈছে।{flood} এতিয়া পথাৰলৈ নাযাব।",
+        weatherFloodNote: " আগতে পানী জমা পথাৰ ({fields}) সন্দৰ্ভত সাৱধান হওক।",
+        imdWarn: "চৰকাৰী সতৰ্কতা চাওক (IMD)", imdNorm: "চৰকাৰী বতৰ পূৰ্বাভাস (IMD)",
+        fuLeafQ: "দহ দিন আগতে আপুনি পাতত দাগৰ কথা কৈছিল। এতিয়া কমিছে নে বাঢ়িছে?",
+        fuGenQ: "আগতে কোৱা সমস্যাটো এতিয়া কমিছে নে বাঢ়িছে?",
+        prompts: [
+          { label: "পাতত মুগা দাগ", text: "মোৰ ধানৰ পাতত মুগা দাগ দেখা গৈছে। কি কৰিম?" },
+          { label: "পথাৰত পানী জমিছে", text: "পথাৰত বৰষুণৰ পানী জমি আছে। কি কৰিম?" },
+          { label: "পুলি হালধীয়া হৈছে", text: "ধানৰ পুলি হালধীয়া হৈছে।" }
+        ],
+        advice: {
+          unsafe: "এতিয়া আপোনাৰ অঞ্চলত ঘূৰ্ণী বতাহৰ সতৰ্কতা আছে। পথাৰলৈ নাযাব আৰু নিৰাপদ স্থানত থাকক।",
+          unsafeAct: "বতৰ স্বাভাৱিক হ'লেহে পথাৰ চাব।",
+          leaf: "পাতত দাগৰ বহু কাৰণ থাকিব পাৰে, অনুমান কৰি কীটনাশক নিদিব। আজি আবেলি পাতৰ ছবি তুলি কৃষি সহায়কক দেখুৱাওক।",
+          leafAct: "আজি আবেলি ছবি তুলি কৃষি সহায়কক দেখুৱাওক।",
+          water: "জমা পানী লাহে লাহে উলিয়াই দিয়ক। বতৰ ভালে থাকিলে কালি ৰাতিপুৱা নলা পৰীক্ষা কৰক।",
+          waterAct: "কালি ৰাতিপুৱা নলা পৰীক্ষা কৰক।",
+          gen: "অনুমান কৰি দৰব নিদিব। কালি ৰাতিপুৱা ছবি তুলি স্থানীয় কৃষি সহায়কৰ লগত কথা পাতক।",
+          genAct: "কালি ৰাতিপুৱা কৃষি সহায়কক দেখুৱাওক।",
+          fuDec: "ভাল খবৰ! অৱস্থা ভালৰ ফালে। অহা ৭ দিন নতুন পাত আৰু পানী লক্ষ্য কৰক।",
+          fuDecAct: "৭ দিনৰ পাছত পুনৰ চাওক।",
+          fuInc: "সমস্যা বাঢ়িছে, আজিই ছবি লৈ কৃষি সহায়কৰ ওচৰলৈ যাওক।",
+          fuIncAct: "আজিই কৃষি সহায়কক লগ কৰক।",
+          fuSame: "একে থাকিলে অহা ৩ দিন লক্ষ্য কৰক।",
+          fuSameAct: "৩ দিনৰ পাছত পুনৰ জনাওক।"
+        }
+      },
+
+      or: {
+        name: "ଓଡ଼ିଆ (Odia)", speechLang: "or-IN",
+        appTitle: "କ୍ଷେତସାଥୀ · KhetSathi",
+        subtitle: "ଆପଣଙ୍କ ବ୍ୟକ୍ତିଗତ କୃଷି ସହାୟକ",
+        modeLocal: "ଲାଇଭ୍ ୱେବ୍ ଆପ୍ · ବ୍ରାଉଜର୍ ମେମୋରୀ",
+        modeServer: "ଲାଇଭ୍ FastAPI ସର୍ଭର୍",
+        demoTitle: "୩ ମିନିଟ୍ ଡେମୋ (ରତନ):",
+        btnSeed: "୧. ରତନଙ୍କ ଜମି ସେଟ୍ କରନ୍ତୁ",
+        btnFollowUpDemo: "୨. ଇତିହାସ ଓ ଫଲୋ-ଅପ୍",
+        btnCycloneOff: "ବାତ୍ୟା ସତର୍କତା: ବନ୍ଦ",
+        btnCycloneOn: "ବାତ୍ୟା ସତର୍କତା: ଚାଲୁ",
+        navSpeak: "🎤 କୁହନ୍ତୁ", navFields: "🌾 ମୋ ଜମି", navProblem: "🍃 ଫସଲ ସମସ୍ୟା",
+        navWeather: "🌦️ ପାଣିପାଗ", navHistory: "📜 ଜମି ଇତିହାସ", navMemory: "🔒 ମୋ ତଥ୍ୟ",
+        speakHeading: "ଓଡ଼ିଆରେ କୁହନ୍ତୁ ବା ଲେଖନ୍ତୁ",
+        probHeading: "ଫସଲ ସମସ୍ୟା ଜଣାନ୍ତୁ",
+        lblSelectField: "ଜମି ବାଛନ୍ତୁ", micBtn: "🎤 ମାଇକ୍ରୋଫୋନ୍‌ରେ କୁହନ୍ତୁ",
+        lblProblem: "ଆପଣଙ୍କ ସମସ୍ୟା", probPlaceholder: "ଯଥା: ମୋ ଧାନ ପତ୍ରରେ ବାଦାମୀ ଦାଗ ଦେଖାଯାଉଛି। କଣ କରିବି?",
+        btnAdvice: "ପରାମର୍ଶ ନିଅନ୍ତୁ", btnListen: "🔊 ପୁଣି ଶୁଣନ୍ତୁ", btnViewHistory: "📜 ଇତିହାସ ଦେଖନ୍ତୁ",
+        adviceLabel: "ପରାମର୍ଶ:", actionLabel: "ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପ:", followUpDays: "{d} ଦିନ ପରେ ପୁଣି ପଚରାଯିବ।",
+        fieldsHeading: "ମୋ ଜମି", addFieldHeading: "ନୂଆ ଜମି ଯୋଡ଼ନ୍ତୁ",
+        lblConsent: "ମୁଁ ମୋ ଜମି ତଥ୍ୟ ସଂରକ୍ଷଣ ପାଇଁ ସମ୍ମତି ଦେଉଛି", btnSaveField: "ସମ୍ମତି ସହ ସଂରକ୍ଷଣ କରନ୍ତୁ",
+        weatherHeading: "ପାଣିପାଗ ଓ ବାତ୍ୟା ସତର୍କତା", cycloneFormHeading: "ବାତ୍ୟା ପରବର୍ତ୍ତୀ ତଥ୍ୟ",
+        historyHeading: "ଜମି ଇତିହାସ ଓ ଫଲୋ-ଅପ୍", recentHeading: "ସମ୍ପ୍ରତି ରେକର୍ଡ",
+        btnDec: "✅ କମିଛି", btnInc: "⚠️ ବଢ଼ିଛି", btnSame: "➖ ସମାନ ଅଛି",
+        memoryHeading: "ମୋ ତଥ୍ୟ (Geniffy Memory)", btnDeleteOne: "ଲିଭାନ୍ତୁ", btnDeleteAll: "ସବୁ ଲିଭାନ୍ତୁ",
+        toastSeeded: "ରତନଙ୍କ ଧାନ ଜମି ସେଟ୍ ହୋଇଗଲା!", toastCycOn: "ବାତ୍ୟା ସତର୍କତା ଚାଲୁ ହେଲା।", toastCycOff: "ବାତ୍ୟା ସତର୍କତା ବନ୍ଦ ହେଲା।",
+        cycloneBannerTitle: "⚠️ ସରକାରୀ ବାତ୍ୟା ସତର୍କତା:",
+        weatherNormal: "{dist} ଅଞ୍ଚଳରେ ଆଜି ପାଣିପାଗ ସ୍ୱାଭାବିକ ଅଛି।",
+        weatherCyclone: "{dist} ଅଞ୍ଚଳରେ ବାତ୍ୟା ସତର୍କତା ଜାରି ହୋଇଛି।{flood} ବିପଜ୍ଜନକ ପାଣିପାଗରେ ଜମିକୁ ଯାଆନ୍ତୁ ନାହିଁ।",
+        weatherFloodNote: " ପୂର୍ବରୁ ବନ୍ୟାଗ୍ରସ୍ତ ଜମି ({fields}) ପ୍ରତି ସତର୍କ ରୁହନ୍ତୁ।",
+        imdWarn: "ସରକାରୀ ସତର୍କତା ଦେଖନ୍ତୁ (IMD)", imdNorm: "ପାଣିପାଗ ପୂର୍ବାନୁମାନ (IMD)",
+        fuLeafQ: "ଦଶ ଦିନ ପୂର୍ବେ ଆପଣ ପତ୍ର ଦାଗ କଥା କହିଥିଲେ। ଏବେ କମିଛି ନା ବଢ଼ିଛି?",
+        prompts: [
+          { label: "ପତ୍ରରେ ବାଦାମୀ ଦାଗ", text: "ମୋ ଧାନ ପତ୍ରରେ ବାଦାମୀ ଦାଗ ଦେଖାଯାଉଛି। କଣ କରିବି?" },
+          { label: "ଜମିରେ ପାଣି ଜମିଛି", text: "ଜମିରେ ବର୍ଷା ପାଣି ଜମି ରହିଛି।" },
+          { label: "ଚାରା ହଳଦିଆ ହେଉଛି", text: "ଧାନ ଚାରା ହଳଦିଆ ହେଉଛି।" }
+        ],
+        advice: {
+          unsafe: "ବର୍ତ୍ତମାନ ବାତ୍ୟା ସତର୍କତା ଅଛି। ଦୟାକରି ଜମିକୁ ଯାଆନ୍ତୁ ନାହିଁ ଏବଂ ସୁରକ୍ଷିତ ରୁହନ୍ତୁ।",
+          unsafeAct: "ପାଣିପାଗ ସ୍ୱାଭାବିକ ହେଲେ ଜମି ଦେଖନ୍ତୁ।",
+          leaf: "ପତ୍ର ଦାଗର ଅନେକ କାରଣ ଥାଇପାରେ, ତେଣୁ ଅନୁମାନ କରି ଔଷଧ ଦିଅନ୍ତୁ ନାହିଁ। ଆଜି ଅପରାହ୍ନରେ ଫଟୋ ଉଠାଇ କୃଷି ସହାୟକଙ୍କୁ ଦେଖାନ୍ତୁ।",
+          leafAct: "ଆଜି ଅପରାହ୍ନରେ ଫଟୋ ଉଠାଇ କୃଷି ସହାୟକଙ୍କୁ ଦେଖାନ୍ତୁ।",
+          water: "ଜମିରେ ଜମିଥିବା ପାଣି ଧୀରେ ଧୀରେ ବାହାର କରନ୍ତୁ। କାଲି ସକାଳେ ନାଳ ଯାଞ୍ଚ କରନ୍ତୁ।",
+          waterAct: "କାଲି ସକାଳେ ଜଳ ନିଷ୍କାସନ ନାଳ ଯାଞ୍ଚ କରନ୍ତୁ।",
+          gen: "ଅନୁମାନ କରି ଔଷଧ ଦିଅନ୍ତୁ ନାହିଁ। କାଲି ସକାଳେ କୃଷି ସହାୟକଙ୍କ ସହିତ କଥା ହୁଅନ୍ତୁ।",
+          genAct: "କାଲି ସକାଳେ କୃଷି ସହାୟକଙ୍କୁ ଦେଖାନ୍ତୁ।",
+          fuDec: "ଭଲ ଖବର! ଆଗାମୀ ୭ ଦିନ ପତ୍ର ଓ ପାଣି ନଜର ରଖନ୍ତୁ।", fuDecAct: "୭ ଦିନ ପରେ ପୁଣି ଯାଞ୍ଚ କରନ୍ତୁ।",
+          fuInc: "ସମସ୍ୟା ବଢ଼ିଛି, ଆଜି ହିଁ କୃଷି ସହାୟକଙ୍କ ପାଖକୁ ଯାଆନ୍ତୁ।", fuIncAct: "ଆଜି କୃଷି ସହାୟକଙ୍କୁ ଭେଟନ୍ତୁ।",
+          fuSame: "ସମାନ ଥିଲେ ଆଗାମୀ ୩ ଦିନ ପର୍ଯ୍ୟବେକ୍ଷଣ କରନ୍ତୁ।", fuSameAct: "୩ ଦିନ ପରେ ପୁଣି ଜଣାନ୍ତୁ।"
+        }
+      },
+
+      ta: {
+        name: "தமிழ் (Tamil)", speechLang: "ta-IN",
+        appTitle: "கேத்சாத்தி · KhetSathi",
+        subtitle: "உங்கள் தனிப்பட்ட விவசாய உதவியாளர்",
+        modeLocal: "நேரடி இணைய செயலி · உலாவி நினைவகம்",
+        modeServer: "நேரடி FastAPI சேவையகம்",
+        demoTitle: "3 நிமிட டெமோ (ரதன்):",
+        btnSeed: "1. ரதன் வயலை அமைக்கவும்",
+        btnFollowUpDemo: "2. வரலாறு & தொடர்",
+        btnCycloneOff: "புயல் எச்சரிக்கை: அணைப்பு",
+        btnCycloneOn: "புயல் எச்சரிக்கை: இயக்கம்",
+        navSpeak: "🎤 பேசவும்", navFields: "🌾 என் வயல்கள்", navProblem: "🍃 பயிர் பிரச்சனை",
+        navWeather: "🌦️ வானிலை", navHistory: "📜 வயல் வரலாறு", navMemory: "🔒 என் தகவல்",
+        speakHeading: "தமிழில் பேசவும் அல்லது தட்டச்சு செய்யவும்",
+        probHeading: "பயிர் பிரச்சனையை தெரிவிக்கவும்",
+        lblSelectField: "வயலைத் தேர்வு செய்", micBtn: "🎤 மைக்ரோஃபோனில் பேசவும்",
+        lblProblem: "உங்கள் பிரச்சனை", probPlaceholder: "எ.கா: என் நெல் இலைகளில் பழுப்பு புள்ளிகள் உள்ளன. என்ன செய்வது?",
+        btnAdvice: "ஆலோசனை பெறு", btnListen: "🔊 மீண்டும் கேள்", btnViewHistory: "📜 வரலாறு பார்",
+        adviceLabel: "ஆலோசனை:", actionLabel: "அடுத்த படி:", followUpDays: "{d} நாட்களில் மீண்டும் கேட்கப்படும்.",
+        fieldsHeading: "என் வயல்கள்", addFieldHeading: "புதிய வயலைச் சேர்",
+        lblConsent: "என் வயல் தகவலைச் சேமிக்க சம்மதிக்கிறேன்", btnSaveField: "சம்மதத்துடன் சேமி",
+        weatherHeading: "வானிலை & புயல் எச்சரிக்கை", cycloneFormHeading: "புயலுக்குப் பிந்தைய தகவல்",
+        historyHeading: "வயல் வரலாறு & தொடர் நடவடிக்கை", recentHeading: "சமீபத்திய பதிவுகள்",
+        btnDec: "✅ குறைந்துள்ளது", btnInc: "⚠️ அதிகரித்துள்ளது", btnSame: "➖ மாற்றமில்லை",
+        memoryHeading: "என் தகவல் (Geniffy Memory)", btnDeleteOne: "நீக்கு", btnDeleteAll: "அனைத்தையும் நீக்கு",
+        toastSeeded: "ரதன் நெல் வயல் அமைக்கப்பட்டது!", toastCycOn: "புயல் எச்சரிக்கை இயக்கப்பட்டது.", toastCycOff: "புயல் எச்சரிக்கை நிறுத்தப்பட்டது.",
+        cycloneBannerTitle: "⚠️ அரசு புயல் எச்சரிக்கை:",
+        weatherNormal: "{dist} பகுதியில் இன்று வானிலை சாதாரணமாக உள்ளது.",
+        weatherCyclone: "{dist} பகுதியில் புயல் எச்சரிக்கை அமலில் உள்ளது.{flood} இப்போது வயலுக்குச் செல்ல வேண்டாம்.",
+        weatherFloodNote: " முன்பு வெள்ளம் வந்த வயலை ({fields}) கவனிக்கவும்.",
+        imdWarn: "அரசு எச்சரிக்கையைப் பார் (IMD)", imdNorm: "வானிலை முன்னறிவிப்பு (IMD)",
+        fuLeafQ: "பத்து நாட்களுக்கு முன் இலைப் புள்ளிகளைக் கூறினீர்கள். இப்போது குறைந்துள்ளதா அல்லது அதிகரித்துள்ளதா?",
+        prompts: [
+          { label: "இலையில் பழுப்பு புள்ளி", text: "என் நெல் இலைகளில் பழுப்பு புள்ளிகள் உள்ளன. என்ன செய்வது?" },
+          { label: "வயலில் நீர் தேக்கம்", text: "வயலில் மழை நீர் தேங்கியுள்ளது." },
+          { label: "நாற்றுகள் மஞ்சள்", text: "நெல் நாற்றுகள் மஞ்சளாக மாறுகின்றன." }
+        ],
+        advice: {
+          unsafe: "கடுமையான வானிலை எச்சரிக்கை உள்ளது. தயவுசெய்து வயலுக்குச் செல்லாமல் பாதுகாப்பாக இருக்கவும்.",
+          unsafeAct: "வானிலை சீரான பிறகே வயலைப் பார்க்கவும்.",
+          leaf: "இலைப் புள்ளிகளுக்கு பல காரணங்கள் இருக்கலாம், யூகித்து மருந்து தெளிக்க வேண்டாம். இன்று மாலை புகைப்படம் எடுத்து வேளாண் அலுவலரிடம் காட்டவும்.",
+          leafAct: "இன்று மாலை புகைப்படம் எடுத்து வேளாண் அலுவலரிடம் காட்டவும்.",
+          water: "தேங்கிய நீரை மெதுவாக வெளியேற்றவும். நாளை காலை வரப்பு வடிகாலைப் பார்க்கவும்.",
+          waterAct: "நாளை காலை வடிகாலைப் பரிசோதிக்கவும்.",
+          gen: "யூகித்து மருந்து போட வேண்டாம். நாளை காலை வேளாண் அலுவலருடன் பேசவும்.",
+          genAct: "நாளை காலை வேளாண் அலுவலரைச் சந்திக்கவும்.",
+          fuDec: "நல்ல செய்தி! அடுத்த 7 நாட்களுக்கு புதிய இலைகளைக் கண்காணிக்கவும்.", fuDecAct: "7 நாட்களில் மீண்டும் பார்க்கவும்.",
+          fuInc: "பிரச்சனை அதிகரித்துள்ளது; இன்று உடனே வேளாண் அலுவலரை அணுகவும்.", fuIncAct: "இன்று வேளாண் அலுவலரைப் பார்க்கவும்.",
+          fuSame: "மாற்றமில்லையெனில் 3 நாட்கள் கண்காணிக்கவும்.", fuSameAct: "3 நாட்களில் புதுப்பிக்கவும்."
+        }
+      },
+
+      te: {
+        name: "తెలుగు (Telugu)", speechLang: "te-IN",
+        appTitle: "ఖేత్‌సాథీ · KhetSathi",
+        subtitle: "మీ వ్యక్తిగత వ్యవసాయ సహాయకుడు",
+        modeLocal: "లైవ్ వెబ్ యాప్ · బ్రౌజర్ మెమొరీ",
+        modeServer: "లైవ్ FastAPI సర్వర్",
+        demoTitle: "3 నిమిషాల డెమో (రతన్):",
+        btnSeed: "1. రతన్ పొలం సెట్ చేయండి",
+        btnFollowUpDemo: "2. చరిత్ర & ఫాలో-అప్",
+        btnCycloneOff: "తుఫాను హెచ్చరిక: ఆఫ్",
+        btnCycloneOn: "తుఫాను హెచ్చరిక: ఆన్",
+        navSpeak: "🎤 మాట్లాడండి", navFields: "🌾 నా పొలాలు", navProblem: "🍃 పంట సమస్య",
+        navWeather: "🌦️ వాతావరణం", navHistory: "📜 పొలం చరిత్ర", navMemory: "🔒 నా డేటా",
+        speakHeading: "తెలుగులో మాట్లాడండి లేదా రాయండి",
+        probHeading: "పంట సమస్యను తెలియజేయండి",
+        lblSelectField: "పొలాన్ని ఎంచుకోండి", micBtn: "🎤 మైక్‌లో మాట్లాడండి",
+        lblProblem: "మీ సమస్య", probPlaceholder: "ఉదా: నా వరి ఆకులపై గోధుమ మచ్చలు కనిపిస్తున్నాయి. ఏమి చేయాలి?",
+        btnAdvice: "సలహా పొందండి", btnListen: "🔊 మళ్ళీ వినండి", btnViewHistory: "📜 చరిత్ర చూడండి",
+        adviceLabel: "సలహా:", actionLabel: "తదుపరి చర్య:", followUpDays: "{d} రోజుల్లో మళ్ళీ అడుగుతాము.",
+        fieldsHeading: "నా పొలాలు", addFieldHeading: "కొత్త పొలం జోడించండి",
+        lblConsent: "నా పొలం వివరాలు సేవ్ చేయడానికి అంగీకరిస్తున్నాను", btnSaveField: "అంగీకారంతో సేవ్ చేయండి",
+        weatherHeading: "వాతావరణం & తుఫాను హెచ్చరికలు", cycloneFormHeading: "తుఫాను తర్వాత వివరాలు",
+        historyHeading: "పొలం చరిత్ర & ఫాలో-అప్", recentHeading: "తాజా రికార్డులు",
+        btnDec: "✅ తగ్గింది", btnInc: "⚠️ పెరిగింది", btnSame: "➖ అలాగే ఉంది",
+        memoryHeading: "నా డేటా (Geniffy Memory)", btnDeleteOne: "తొలగించు", btnDeleteAll: "అంతా తొలగించు",
+        toastSeeded: "రతన్ వరి పొలం సెట్ చేయబడింది!", toastCycOn: "తుఫాను హెచ్చరిక ఆన్ అయింది.", toastCycOff: "తుఫాను హెచ్చరిక ఆఫ్ అయింది.",
+        cycloneBannerTitle: "⚠️ అధికారిక తుఫాను హెచ్చరిక:",
+        weatherNormal: "{dist} ప్రాంతంలో ఈరోజు వాతావరణం సాధారణంగా ఉంది.",
+        weatherCyclone: "{dist} ప్రాంతంలో తుఫాను హెచ్చరిక ఉంది.{flood} ఇప్పుడు పొలానికి వెళ్ళవద్దు.",
+        weatherFloodNote: " గతంలో నీరు నిలిచిన పొలాన్ని ({fields}) గమనించండి.",
+        imdWarn: "అధికారిక హెచ్చరిక చూడండి (IMD)", imdNorm: "వాతావరణ సూచన (IMD)",
+        fuLeafQ: "పది రోజుల క్రితం ఆకు మచ్చల గురించి చెప్పారు. ఇప్పుడు తగ్గాయా లేక పెరిగాయా?",
+        prompts: [
+          { label: "ఆకులపై గోధుమ మచ్చలు", text: "నా వరి ఆకులపై గోధుమ మచ్చలు కనిపిస్తున్నాయి. ఏమి చేయాలి?" },
+          { label: "పొలంలో నీరు నిలిచింది", text: "పొలంలో వర్షం నీరు నిలిచింది." },
+          { label: "నారు పసుపు రంగు", text: "వరి నారు పసుపు రంగులోకి మారుతోంది." }
+        ],
+        advice: {
+          unsafe: "ప్రస్తుతం తుఫాను హెచ్చరిక ఉంది. దయచేసి పొలానికి వెళ్ళవద్దు, సురక్షితంగా ఉండండి.",
+          unsafeAct: "వాతావరణం బాగైన తర్వాతే పొలాన్ని చూడండి.",
+          leaf: "ఆకు మచ్చలకు అనేక కారణాలు ఉండవచ్చు; ఊహించి మందు పిచికారీ చేయవద్దు. ఈరోజు మధ్యాహ్నం ఫోటో తీసి వ్యవసాయ సహాయకుడికి చూపించండి.",
+          leafAct: "ఈరోజు మధ్యాహ్నం ఫోటో తీసి వ్యవసాయ సహాయకుడికి చూపించండి.",
+          water: "నిలిచిన నీటిని నెమ్మదిగా బయటకు పంపండి. రేపు ఉదయం కాలువను తనిఖీ చేయండి.",
+          waterAct: "రేపు ఉదయం నీటి నిష్కాసన తనిఖీ చేయండి.",
+          gen: "ఊహించి మందులు వేయవద్దు. రేపు ఉదయం వ్యవసాయ సహాయకుడిని సంప్రదించండి.",
+          genAct: "రేపు ఉదయం వ్యవసాయ సహాయకుడిని కలవండి.",
+          fuDec: "మంచి వార్త! రాబోయే 7 రోజులు కొత్త ఆకులను గమనించండి.", fuDecAct: "7 రోజుల్లో మళ్ళీ చూడండి.",
+          fuInc: "సమస్య పెరిగింది; ఈరోజే వ్యవసాయ సహాయకుడిని కలవండి.", fuIncAct: "ఈరోజు వ్యవసాయ సహాయకుడిని సంప్రదించండి.",
+          fuSame: "మార్పు లేకుంటే 3 రోజులు గమనించండి.", fuSameAct: "3 రోజుల్లో మళ్ళీ తెలపండి."
+        }
+      },
+
+      mr: {
+        name: "मराठी (Marathi)", speechLang: "mr-IN",
+        appTitle: "खेतसाथी · KhetSathi",
+        subtitle: "तुमचा वैयक्तिक कृषी मदतनीस",
+        modeLocal: "लाइव्ह वेब अ‍ॅप · ब्राउझर मेमरी",
+        modeServer: "लाइव्ह FastAPI सर्व्हर",
+        demoTitle: "३ मिनिटांचा डेमो (रतन):",
+        btnSeed: "१. रतनचे शेत सेट करा",
+        btnFollowUpDemo: "२. इतिहास व फॉलो-अप",
+        btnCycloneOff: "चक्रीवादळ इशारा: बंद",
+        btnCycloneOn: "चक्रीवादळ इशारा: चालू",
+        navSpeak: "🎤 बोला", navFields: "🌾 माझी शेती", navProblem: "🍃 पीक समस्या",
+        navWeather: "🌦️ हवामान", navHistory: "📜 शेत इतिहास", navMemory: "🔒 माझा डेटा",
+        speakHeading: "मराठीत बोला किंवा लिहा",
+        probHeading: "पीक समस्या कळवा",
+        lblSelectField: "शेत निवडा", micBtn: "🎤 माईकमध्ये बोला",
+        lblProblem: "तुमची समस्या", probPlaceholder: "उदा: माझ्या भाताच्या पानांवर तपकिरी डाग दिसत आहेत. काय करू?",
+        btnAdvice: "सल्ला घ्या", btnListen: "🔊 पुन्हा ऐका", btnViewHistory: "📜 इतिहास पहा",
+        adviceLabel: "सल्ला:", actionLabel: "पुढचे पाऊल:", followUpDays: "{d} दिवसांनी पुन्हा विचारले जाईल.",
+        fieldsHeading: "माझी शेती", addFieldHeading: "नवीन शेत जोडा",
+        lblConsent: "मी माझी माहिती जतन करण्यास संमती देतो/देते", btnSaveField: "संमतीसह जतन करा",
+        weatherHeading: "हवामान व चक्रीवादळ इशारा", cycloneFormHeading: "वादळानंतरची माहिती",
+        historyHeading: "शेत इतिहास व फॉलो-अप", recentHeading: "अलीकडील नोंदी",
+        btnDec: "✅ कमी झाले", btnInc: "⚠️ वाढले", btnSame: "➖ तसेच आहे",
+        memoryHeading: "माझा डेटा (Geniffy Memory)", btnDeleteOne: "हटवा", btnDeleteAll: "सर्व हटवा",
+        toastSeeded: "रतनचे भात शेत सेट झाले!", toastCycOn: "चक्रीवादळ इशारा चालू.", toastCycOff: "चक्रीवादळ इशारा बंद.",
+        cycloneBannerTitle: "⚠️ अधिकृत चक्रीवादळ इशारा:",
+        weatherNormal: "{dist} भागात आज हवामान सामान्य आहे.",
+        weatherCyclone: "{dist} भागात चक्रीवादळ इशारा जारी आहे.{flood} आता शेतात जाऊ नका.",
+        weatherFloodNote: " पूर्वी पाणी साचलेल्या शेताची ({fields}) काळजी घ्या.",
+        imdWarn: "अधिकृत इशारा पहा (IMD)", imdNorm: "हवामान अंदाज (IMD)",
+        fuLeafQ: "दहा दिवसांपूर्वी पानांवरील डागांची माहिती दिली होती. आता ते कमी झाले की वाढले?",
+        prompts: [
+          { label: "पानांवर तपकिरी डाग", text: "माझ्या भाताच्या पानांवर तपकिरी डाग दिसत आहेत. काय करू?" },
+          { label: "शेतात पाणी साचले", text: "शेतात पावसाचे पाणी साचले आहे." },
+          { label: "रोपे पिवळी पडत आहेत", text: "भाताची रोपे पिवळी पडत आहेत." }
+        ],
+        advice: {
+          unsafe: "सध्या चक्रीवादळाचा इशारा आहे. कृपया शेतात जाऊ नका व सुरक्षित रहा.",
+          unsafeAct: "हवामान सामान्य झाल्यावरच शेत पहा.",
+          leaf: "डागांची अनेक कारणे असू शकतात; अंदाजाने औषध फवारू नका. आज दुपारी फोटो काढून कृषी सहाय्यकांना दाखवा.",
+          leafAct: "आज दुपारी फोटो काढून कृषी सहाय्यकांना दाखवा.",
+          water: "साचलेले पाणी हळूहळू काढा. उद्या सकाळी बांधाचा निचरा तपासा.",
+          waterAct: "उद्या सकाळी निचरा तपासा.",
+          gen: "अंदाजाने औषध वापरू नका. उद्या सकाळी कृषी सहाय्यकांशी बोला.",
+          genAct: "उद्या सकाळी कृषी सहाय्यकांना भेटा.",
+          fuDec: "छान बातमी! पुढील ७ दिवस नवीन पाने व पाण्यावर लक्ष ठेवा.", fuDecAct: "७ दिवसांनी पुन्हा तपासा.",
+          fuInc: "समस्या वाढली आहे; आजच कृषी सहाय्यकांना भेटा.", fuIncAct: "आजच कृषी सहाय्यकांचा सल्ला घ्या.",
+          fuSame: "परिस्थिती तशीच असल्यास ३ दिवस निरीक्षण करा.", fuSameAct: "३ दिवसांनी कळवा."
+        }
+      },
+
+      gu: {
+        name: "ગુજરાતી (Gujarati)", speechLang: "gu-IN",
+        appTitle: "ખેતસાથી · KhetSathi",
+        subtitle: "તમારા વ્યક્તિગત કૃષિ સહાયક",
+        modeLocal: "લાઇવ વેબ એપ · બ્રાઉઝર મેમરી",
+        modeServer: "લાઇવ FastAPI સર્વર",
+        demoTitle: "૩ મિનિટ ડેમો (રતન):",
+        btnSeed: "૧. રતનનું ખેતર સેટ કરો",
+        btnFollowUpDemo: "૨. ઇતિહાસ અને ફોલો-અપ",
+        btnCycloneOff: "વાવાઝોડા ચેતવણી: બંધ",
+        btnCycloneOn: "વાવાઝોડા ચેતવણી: ચાલુ",
+        navSpeak: "🎤 બોલો", navFields: "🌾 મારા ખેતર", navProblem: "🍃 પાક સમસ્યા",
+        navWeather: "🌦️ હવામાન", navHistory: "📜 ખેતર ઇતિહાસ", navMemory: "🔒 મારો ડેટા",
+        speakHeading: "ગુજરાતીમાં બોલો અથવા લખો",
+        probHeading: "પાકની સમસ્યા જણાવો",
+        lblSelectField: "ખેતર પસંદ કરો", micBtn: "🎤 માઇકમાં બોલો",
+        lblProblem: "તમારી સમસ્યા", probPlaceholder: "દા.ત.: મારા ડાંગરના પાન પર બદામી ડાઘ દેખાય છે. શું કરું?",
+        btnAdvice: "સલાહ લો", btnListen: "🔊 ફરી સાંભળો", btnViewHistory: "📜 ઇતિહાસ જુઓ",
+        adviceLabel: "સલાહ:", actionLabel: "આગલું પગલું:", followUpDays: "{d} દિવસ પછી ફરી પૂછવામાં આવશે.",
+        fieldsHeading: "મારા ખેતર", addFieldHeading: "નવું ખેતર ઉમેરો",
+        lblConsent: "હું મારી માહિતી સાચવવા સંમતિ આપું છું", btnSaveField: "સંમતિ સાથે સાચવો",
+        weatherHeading: "હવામાન અને વાવાઝોડા ચેતવણી", cycloneFormHeading: "વાવાઝોડા પછીની માહિતી",
+        historyHeading: "ખેતર ઇતિહાસ અને ફોલો-અપ", recentHeading: "તાજેતરના રેકોર્ડ",
+        btnDec: "✅ ઘટ્યું", btnInc: "⚠️ વધ્યું", btnSame: "➖ એવું જ છે",
+        memoryHeading: "મારો ડેટા (Geniffy Memory)", btnDeleteOne: "કાઢો", btnDeleteAll: "બધો ડેટા કાઢો",
+        toastSeeded: "રતનનું ડાંગરનું ખેતર સેટ થયું!", toastCycOn: "ચેતવણી ચાલુ થઈ.", toastCycOff: "ચેતવણી બંધ થઈ.",
+        cycloneBannerTitle: "⚠️ સત્તાવાર વાવાઝોડા ચેતવણી:",
+        weatherNormal: "{dist} વિસ્તારમાં આજે હવામાન સામાન્ય છે.",
+        weatherCyclone: "{dist} વિસ્તારમાં વાવાઝોડાની ચેતવણી છે.{flood} અત્યારે ખેતરે ન જશો.",
+        weatherFloodNote: " અગાઉ પાણી ભરાયેલા ખેતર ({fields}) પર ધ્યાન રાખો.",
+        imdWarn: "સત્તાવાર ચેતવણી જુઓ (IMD)", imdNorm: "હવામાન આગાહી (IMD)",
+        fuLeafQ: "દસ દિવસ પહેલા તમે પાનના ડાઘની વાત કરી હતી. હવે ઘટ્યા કે વધ્યા?",
+        prompts: [
+          { label: "પાન પર બદામી ડાઘ", text: "મારા ડાંગરના પાન પર બદામી ડાઘ દેખાય છે. શું કરું?" },
+          { label: "ખેતરમાં પાણી ભરાયું", text: "ખેતરમાં વરસાદનું પાણી ભરાયું છે." },
+          { label: "ધરુ પીળા પડે છે", text: "ડાંગરના ધરુ પીળા પડી રહ્યા છે." }
+        ],
+        advice: {
+          unsafe: "હાલમાં વાવાઝોડાની ચેતવણી છે. ખેતરે ન જશો અને સુરક્ષિત રહો.",
+          unsafeAct: "હવામાન સામાન્ય થાય પછી જ ખેતર જુઓ.",
+          leaf: "પાનના ડાઘના અનેક કારણ હોઈ શકે, અંદાજથી દવા ન છાંટશો. આજે બપોરે ફોટો લઈને કૃષિ સહાયકને બતાવો.",
+          leafAct: "આજે બપોરે ફોટો લઈને કૃષિ સહાયકને બતાવો.",
+          water: "ભરાયેલું પાણી ધીમે ધીમે બહાર કાઢો. કાલે સવારે નિકાલ તપાસો.",
+          waterAct: "કાલે સવારે પાણી નિકાલ તપાસો.",
+          gen: "અંદાજથી દવા ન આપશો. કાલે સવારે કૃષિ સહાયકનો સંપર્ક કરો.",
+          genAct: "કાલે સવારે કૃષિ સહાયકને મળો.",
+          fuDec: "સારા સમાચાર! આવતા ૭ દિવસ નવા પાન પર નજર રાખો.", fuDecAct: "૭ દિવસ પછી ફરી તપાસો.",
+          fuInc: "સમસ્યા વધી છે; આજે જ કૃષિ સહાયકને મળો.", fuIncAct: "આજે જ કૃષિ સહાયકની સલાહ લો.",
+          fuSame: "સ્થિતિ એવી જ હોય તો ૩ દિવસ નિરીક્ષણ કરો.", fuSameAct: "૩ દિવસ પછી ફરી જણાવો."
+        }
+      },
+
+      kn: {
+        name: "ಕನ್ನಡ (Kannada)", speechLang: "kn-IN",
+        appTitle: "ಖೇತ್‌ಸಾಥಿ · KhetSathi",
+        subtitle: "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಕೃಷಿ ಸಹಾಯಕ",
+        modeLocal: "ಲೈವ್ ವೆಬ್ ಆ್ಯಪ್ · ಬ್ರೌಸರ್ ಮೆಮೊರಿ",
+        modeServer: "ಲೈವ್ FastAPI ಸರ್ವರ್",
+        demoTitle: "3 ನಿಮಿಷಗಳ ಡೆಮೊ (ರತನ್):",
+        btnSeed: "1. ರತನ್ ಜಮೀನು ಸೆಟ್ ಮಾಡಿ",
+        btnFollowUpDemo: "2. ಇತಿಹಾಸ & ಫಾಲೋ-ಅಪ್",
+        btnCycloneOff: "ಚಂಡಮಾರುತ ಎಚ್ಚರಿಕೆ: ಆಫ್",
+        btnCycloneOn: "ಚಂಡಮಾರುತ ಎಚ್ಚರಿಕೆ: ಆನ್",
+        navSpeak: "🎤 ಮಾತನಾಡಿ", navFields: "🌾 ನನ್ನ ಜಮೀನು", navProblem: "🍃 ಬೆಳೆ ಸಮಸ್ಯೆ",
+        navWeather: "🌦️ ಹವಾಮಾನ", navHistory: "📜 ಜಮೀನು ಇತಿಹಾಸ", navMemory: "🔒 ನನ್ನ ಡೇಟಾ",
+        speakHeading: "ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಬರೆಯಿರಿ",
+        probHeading: "ಬೆಳೆ ಸಮಸ್ಯೆಯನ್ನು ತಿಳಿಸಿ",
+        lblSelectField: "ಜಮೀನು ಆರಿಸಿ", micBtn: "🎤 ಮೈಕ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ",
+        lblProblem: "ನಿಮ್ಮ ಸಮಸ್ಯೆ", probPlaceholder: "ಉದಾ: ನನ್ನ ಭತ್ತದ ಎಲೆಗಳ ಮೇಲೆ ಕಂದು ಚುಕ್ಕೆಗಳು ಕಾಣಿಸುತ್ತಿವೆ. ಏನು ಮಾಡಲಿ?",
+        btnAdvice: "ಸಲಹೆ ಪಡೆಯಿರಿ", btnListen: "🔊 ಮತ್ತೆ ಕೇಳಿ", btnViewHistory: "📜 ಇತಿಹಾಸ ನೋಡಿ",
+        adviceLabel: "ಸಲಹೆ:", actionLabel: "ಮುಂದಿನ ಹೆಜ್ಜೆ:", followUpDays: "{d} ದಿನಗಳಲ್ಲಿ ಮತ್ತೆ ಕೇಳುತ್ತೇವೆ.",
+        fieldsHeading: "ನನ್ನ ಜಮೀನು", addFieldHeading: "ಹೊಸ ಜಮೀನು ಸೇರಿಸಿ",
+        lblConsent: "ನನ್ನ ಮಾಹಿತಿಯನ್ನು ಉಳಿಸಲು ಸಮ್ಮತಿ ನೀಡುತ್ತೇನೆ", btnSaveField: "ಸಮ್ಮತಿಯೊಂದಿಗೆ ಉಳಿಸಿ",
+        weatherHeading: "ಹವಾಮಾನ & ಚಂಡಮಾರುತ ಎಚ್ಚರಿಕೆ", cycloneFormHeading: "ಚಂಡಮಾರುತದ ನಂತರದ ಮಾಹಿತಿ",
+        historyHeading: "ಜಮೀನು ಇತಿಹಾಸ & ಫಾಲೋ-ಅಪ್", recentHeading: "ಇತ್ತೀಚಿನ ದಾಖಲೆಗಳು",
+        btnDec: "✅ ಕಡಿಮೆಯಾಗಿದೆ", btnInc: "⚠️ ಹೆಚ್ಚಾಗಿದೆ", btnSame: "➖ ಹಾಗೆಯೇ ಇದೆ",
+        memoryHeading: "ನನ್ನ ಡೇಟಾ (Geniffy Memory)", btnDeleteOne: "ಅಳಿಸಿ", btnDeleteAll: "ಎಲ್ಲವನ್ನು ಅಳಿಸಿ",
+        toastSeeded: "ರತನ್ ಭತ್ತದ ಜಮೀನು ಸಿದ್ಧವಾಗಿದೆ!", toastCycOn: "ಎಚ್ಚರಿಕೆ ಆನ್ ಆಗಿದೆ.", toastCycOff: "ಎಚ್ಚರಿಕೆ ಆಫ್ ಆಗಿದೆ.",
+        cycloneBannerTitle: "⚠️ ಅಧಿಕೃತ ಚಂಡಮಾರುತ ಎಚ್ಚರಿಕೆ:",
+        weatherNormal: "{dist} ಪ್ರದೇಶದಲ್ಲಿ ಇಂದು ಹವಾಮಾನ ಸಾಮಾನ್ಯವಾಗಿದೆ.",
+        weatherCyclone: "{dist} ಪ್ರದೇಶದಲ್ಲಿ ಚಂಡಮಾರುತ ಎಚ್ಚರಿಕೆ ಇದೆ.{flood} ಈಗ ಜಮೀನಿಗೆ ಹೋಗಬೇಡಿ.",
+        weatherFloodNote: " ಹಿಂದೆ ನೀರು ನಿಂತ ಜಮೀನಿನ ({fields}) ಬಗ್ಗೆ ಎಚ್ಚರವಿರಲಿ.",
+        imdWarn: "ಅಧಿಕೃತ ಎಚ್ಚರಿಕೆ ನೋಡಿ (IMD)", imdNorm: "ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ (IMD)",
+        fuLeafQ: "ಹತ್ತು ದಿನಗಳ ಹಿಂದೆ ಎಲೆ ಚುಕ್ಕೆಗಳ ಬಗ್ಗೆ ಹೇಳಿದ್ದೀರಿ. ಈಗ ಕಡಿಮೆಯಾಗಿದೆಯೇ ಅಥವಾ ಹೆಚ್ಚಾಗಿದೆಯೇ?",
+        prompts: [
+          { label: "ಎಲೆಯ ಮೇಲೆ ಕಂದು ಚುಕ್ಕೆ", text: "ನನ್ನ ಭತ್ತದ ಎಲೆಗಳ ಮೇಲೆ ಕಂದು ಚುಕ್ಕೆಗಳು ಕಾಣಿಸುತ್ತಿವೆ. ಏನು ಮಾಡಲಿ?" },
+          { label: "ಜಮೀನಿನಲ್ಲಿ ನೀರು ನಿಂತಿದೆ", text: "ಜಮೀನಿನಲ್ಲಿ ಮಳೆ ನೀರು ನಿಂತಿದೆ." },
+          { label: "ಸಸಿ ಹಳದಿಯಾಗುತ್ತಿದೆ", text: "ಭತ್ತದ ಸಸಿ ಹಳದಿಯಾಗುತ್ತಿದೆ." }
+        ],
+        advice: {
+          unsafe: "ಪ್ರಸ್ತುತ ಚಂಡಮಾರುತ ಎಚ್ಚರಿಕೆ ಇದೆ. ದಯವಿಟ್ಟು ಜಮೀನಿಗೆ ಹೋಗದೆ ಸುರಕ್ಷಿತವಾಗಿರಿ.",
+          unsafeAct: "ಹವಾಮಾನ ಸರಿಯಾದ ಮೇಲೆಯೇ ಜಮೀನನ್ನು ನೋಡಿ.",
+          leaf: "ಎಲೆ ಚುಕ್ಕೆಗಳಿಗೆ ಹಲವು ಕಾರಣಗಳಿರಬಹುದು; ಅಂದಾಜಿಸಿ ಔಷಧ ಸಿಂಪಡಿಸಬೇಡಿ. ಇಂದು ಮಧ್ಯಾಹ್ನ ಫೋಟೋ ತೆಗೆದು ಕೃಷಿ ಸಹಾಯಕರಿಗೆ ತೋರಿಸಿ.",
+          leafAct: "ಇಂದು ಮಧ್ಯಾಹ್ನ ಫೋಟೋ ತೆಗೆದು ಕೃಷಿ ಸಹಾಯಕರಿಗೆ ತೋರಿಸಿ.",
+          water: "ನಿಂತ ನೀರನ್ನು ನಿಧಾನವಾಗಿ ಹೊರಗೆ ಬಿಡಿ. ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಕಾಲುವೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.",
+          waterAct: "ನಾಳೆ ಬೆಳಿಗ್ಗೆ ನೀರಿನ ಹರಿವು ಪರಿಶೀಲಿಸಿ.",
+          gen: "ಅಂದಾಜಿಸಿ ಔಷಧ ಬಳಸಬೇಡಿ. ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಕೃಷಿ ಸಹಾಯಕರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+          genAct: "ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಕೃಷಿ ಸಹಾಯಕರನ್ನು ಭೇಟಿ ಮಾಡಿ.",
+          fuDec: "ಒಳ್ಳೆಯ ಸುದ್ದಿ! ಮುಂದಿನ 7 ದಿನ ಹೊಸ ಎಲೆಗಳನ್ನು ಗಮನಿಸಿ.", fuDecAct: "7 ದಿನಗಳ ನಂತರ ಮತ್ತೆ ನೋಡಿ.",
+          fuInc: "ಸಮಸ್ಯೆ ಹೆಚ್ಚಾಗಿದೆ; ಇಂದೇ ಕೃಷಿ ಸಹಾಯಕರನ್ನು ಭೇಟಿ ಮಾಡಿ.", fuIncAct: "ಇಂದೇ ಕೃಷಿ ಸಹಾಯಕರ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+          fuSame: "ಬದಲಾವಣೆ ಇಲ್ಲದಿದ್ದರೆ 3 ದಿನ ಗಮನಿಸಿ.", fuSameAct: "3 ದಿನಗಳಲ್ಲಿ ತಿಳಿಸಿ."
+        }
+      },
+
+      ml: {
+        name: "മലയാളം (Malayalam)", speechLang: "ml-IN",
+        appTitle: "ഖേത്‌സാഥി · KhetSathi",
+        subtitle: "നിങ്ങളുടെ വ്യക്തിഗത കൃഷി സഹായി",
+        modeLocal: "ലൈവ് വെബ് ആപ്പ് · ബ്രൗസർ മെമ്മറി",
+        modeServer: "ലൈവ് FastAPI സെർവർ",
+        demoTitle: "3 മിനിറ്റ് ഡെമോ (രതൻ):",
+        btnSeed: "1. രതന്റെ പാടം സെറ്റ് ചെയ്യുക",
+        btnFollowUpDemo: "2. ചരിത്രം & ഫോളോ-അപ്പ്",
+        btnCycloneOff: "ചുഴലിക്കാറ്റ് മുന്നറിയിപ്പ്: ഓഫ്",
+        btnCycloneOn: "ചുഴലിക്കാറ്റ് മുന്നറിയിപ്പ്: ഓൺ",
+        navSpeak: "🎤 സംസാരിക്കുക", navFields: "🌾 എന്റെ പാടം", navProblem: "🍃 വിള പ്രശ്നം",
+        navWeather: "🌦️ കാലാവസ്ഥ", navHistory: "📜 പാട ചരിത്രം", navMemory: "🔒 എന്റെ ഡാറ്റ",
+        speakHeading: "മലയാളത്തിൽ പറയുകയോ എഴുതുകയോ ചെയ്യുക",
+        probHeading: "വിള പ്രശ്നം അറിയിക്കുക",
+        lblSelectField: "പാടം തിരഞ്ഞെടുക്കുക", micBtn: "🎤 മൈക്കിൽ സംസാരിക്കുക",
+        lblProblem: "നിങ്ങളുടെ പ്രശ്നം", probPlaceholder: "ഉദാ: എന്റെ നെല്ലിലകളിൽ തവിട്ട് പാടുകൾ കാണുന്നു. എന്ത് ചെയ്യണം?",
+        btnAdvice: "നിർദ്ദേശം നേടുക", btnListen: "🔊 വീണ്ടും കേൾക്കുക", btnViewHistory: "📜 ചരിത്രം കാണുക",
+        adviceLabel: "നിർദ്ദേശം:", actionLabel: "അടുത്ത ഘട്ടം:", followUpDays: "{d} ദിവസത്തിനുള്ളിൽ വീണ്ടും ചോദിക്കും.",
+        fieldsHeading: "എന്റെ പാടം", addFieldHeading: "പുതിയ പാടം ചേർക്കുക",
+        lblConsent: "എന്റെ വിവരങ്ങൾ സൂക്ഷിക്കാൻ ഞാൻ സമ്മതിക്കുന്നു", btnSaveField: "സമ്മതത്തോടെ സേവ് ചെയ്യുക",
+        weatherHeading: "കാലാവസ്ഥ & ചുഴലിക്കാറ്റ് മുന്നറിയിപ്പ്", cycloneFormHeading: "ചുഴലിക്കാറ്റിനു ശേഷമുള്ള വിവരം",
+        historyHeading: "പാട ചരിത്രം & ഫോളോ-അപ്പ്", recentHeading: "സമീപകാല രേഖകൾ",
+        btnDec: "✅ കുറഞ്ഞു", btnInc: "⚠️ കൂടി", btnSame: "➖ മാറ്റമില്ല",
+        memoryHeading: "എന്റെ ഡാറ്റ (Geniffy Memory)", btnDeleteOne: "മായ്ക്കുക", btnDeleteAll: "എല്ലാം മായ്ക്കുക",
+        toastSeeded: "രതന്റെ നെൽപ്പാടം സജ്ജമായി!", toastCycOn: "മുന്നറിയിപ്പ് ഓൺ ആയി.", toastCycOff: "മുന്നറിയിപ്പ് ഓഫ് ആയി.",
+        cycloneBannerTitle: "⚠️ ഔദ്യോഗിക ചുഴലിക്കാറ്റ് മുന്നറിയിപ്പ്:",
+        weatherNormal: "{dist} പ്രദേശത്ത് ഇന്ന് കാലാവസ്ഥ സാധാരണമാണ്.",
+        weatherCyclone: "{dist} പ്രദേശത്ത് ചുഴലിക്കാറ്റ് മുന്നറിയിപ്പുണ്ട്.{flood} ഇപ്പോൾ പാടത്തേക്ക് പോകരുത്.",
+        weatherFloodNote: " മുൻപ് വെള്ളം കയറിയ പാടം ({fields}) ശ്രദ്ധിക്കുക.",
+        imdWarn: "ഔദ്യോഗിക മുന്നറിയിപ്പ് കാണുക (IMD)", imdNorm: "കാലാവസ്ഥ പ്രവചനം (IMD)",
+        fuLeafQ: "പത്ത് ദിവസം മുൻപ് ഇലകളിലെ പാടുകളെക്കുറിച്ച് പറഞ്ഞിരുന്നു. ഇപ്പോൾ കുറഞ്ഞോ കൂടിയോ?",
+        prompts: [
+          { label: "ഇലകളിൽ തവിട്ട് പാട്", text: "എന്റെ നെല്ലിലകളിൽ തവിട്ട് പാടുകൾ കാണുന്നു. എന്ത് ചെയ്യണം?" },
+          { label: "പാടത്ത് വെള്ളക്കെട്ട്", text: "പാടത്ത് മഴവെള്ളം കെട്ടിക്കിടക്കുന്നു." },
+          { label: "ഞാറുകൾ മഞ്ഞളിക്കുന്നു", text: "നെൽഞാറുകൾ മഞ്ഞളിക്കുന്നു." }
+        ],
+        advice: {
+          unsafe: "ചുഴലിക്കാറ്റ് മുന്നറിയിപ്പുണ്ട്. ദയവായി പാടത്തേക്ക് പോകാതെ സുരക്ഷിതമായിരിക്കുക.",
+          unsafeAct: "കാലാവസ്ഥ ശാന്തമായതിനു ശേഷമേ പാടം സന്ദർശിക്കൂ.",
+          leaf: "പാടുകൾക്ക് പല കാരണങ്ങളുണ്ടാകാം; ഊഹിച്ച് കീടനാശിനി തളിക്കരുത്. ഇന്ന് ഉച്ചകഴിഞ്ഞ് ഫോട്ടോ എടുത്ത് കൃഷി ഓഫീസറെ കാണിക്കുക.",
+          leafAct: "ഇന്ന് ഉച്ചകഴിഞ്ഞ് ഫോട്ടോ എടുത്ത് കൃഷി ഓഫീസറെ കാണിക്കുക.",
+          water: "കെട്ടിക്കിടക്കുന്ന വെള്ളം പതിയെ ഒഴുക്കി വിടുക. നാളെ രാവിലെ നീർച്ചാൽ പരിശോധിക്കുക.",
+          waterAct: "നാളെ രാവിലെ നീർച്ചാൽ പരിശോധിക്കുക.",
+          gen: "ഊഹിച്ച് മരുന്ന് നൽകരുത്. നാളെ രാവിലെ കൃഷി ഓഫീസറെ ബന്ധപ്പെടുക.",
+          genAct: "നാളെ രാവിലെ കൃഷി ഓഫീസറെ കാണുക.",
+          fuDec: "നല്ല വാർത്ത! അടുത്ത 7 ദിവസം പുതിയ ഇലകൾ നിരീക്ഷിക്കുക.", fuDecAct: "7 ദിവസത്തിനു ശേഷം വീണ്ടും പരിശോധിക്കുക.",
+          fuInc: "പ്രശ്നം കൂടിയിരിക്കുന്നു; ഇന്ന് തന്നെ കൃഷി ഓഫീസറെ കാണുക.", fuIncAct: "ഇന്ന് തന്നെ കൃഷി ഓഫീസറെ സമീപിക്കുക.",
+          fuSame: "മാറ്റമില്ലെങ്കിൽ 3 ദിവസം കൂടി നിരീക്ഷിക്കുക.", fuSameAct: "3 ദിവസത്തിനുള്ളിൽ അറിയിക്കുക."
+        }
+      },
+
+      pa: {
+        name: "ਪੰਜਾਬੀ (Punjabi)", speechLang: "pa-IN",
+        appTitle: "ਖੇਤਸਾਥੀ · KhetSathi",
+        subtitle: "ਤੁਹਾਡਾ ਨਿੱਜੀ ਖੇਤੀ ਸਹਾਇਕ",
+        modeLocal: "ਲਾਈਵ ਵੈੱਬ ਐਪ · ਬ੍ਰਾਊਜ਼ਰ ਮੈਮੋਰੀ",
+        modeServer: "ਲਾਈਵ FastAPI ਸਰਵਰ",
+        demoTitle: "3 ਮਿੰਟ ਡੈਮੋ (ਰਤਨ):",
+        btnSeed: "1. ਰਤਨ ਦਾ ਖੇਤ ਸੈੱਟ ਕਰੋ",
+        btnFollowUpDemo: "2. ਇਤਿਹਾਸ ਤੇ ਫਾਲੋ-ਅੱਪ",
+        btnCycloneOff: "ਤੂਫ਼ਾਨ ਚੇਤਾਵਨੀ: ਬੰਦ",
+        btnCycloneOn: "ਤੂਫ਼ਾਨ ਚੇਤਾਵਨੀ: ਚਾਲੂ",
+        navSpeak: "🎤 ਬੋਲੋ", navFields: "🌾 ਮੇਰੇ ਖੇਤ", navProblem: "🍃 ਫ਼ਸਲ ਸਮੱਸਿਆ",
+        navWeather: "🌦️ ਮੌਸਮ", navHistory: "📜 ਖੇਤ ਇਤਿਹਾਸ", navMemory: "🔒 ਮੇਰਾ ਡੇਟਾ",
+        speakHeading: "ਪੰਜਾਬੀ ਵਿੱਚ ਬੋਲੋ ਜਾਂ ਲਿਖੋ",
+        probHeading: "ਫ਼ਸਲ ਦੀ ਸਮੱਸਿਆ ਦੱਸੋ",
+        lblSelectField: "ਖੇਤ ਚੁਣੋ", micBtn: "🎤 ਮਾਈਕ ਵਿੱਚ ਬੋਲੋ",
+        lblProblem: "ਤੁਹਾਡੀ ਸਮੱਸਿਆ", probPlaceholder: "ਜਿਵੇਂ: ਮੇਰੇ ਝੋਨੇ ਦੇ ਪੱਤਿਆਂ ਤੇ ਭੂਰੇ ਧੱਬੇ ਦਿਖ ਰਹੇ ਹਨ। ਕੀ ਕਰਾਂ?",
+        btnAdvice: "ਸਲਾਹ ਲਓ", btnListen: "🔊 ਦੁਬਾਰਾ ਸੁਣੋ", btnViewHistory: "📜 ਇਤਿਹਾਸ ਦੇਖੋ",
+        adviceLabel: "ਸਲਾਹ:", actionLabel: "ਅਗਲਾ ਕਦਮ:", followUpDays: "{d} ਦਿਨਾਂ ਬਾਅਦ ਦੁਬਾਰਾ ਪੁੱਛਿਆ ਜਾਵੇਗਾ।",
+        fieldsHeading: "ਮੇਰੇ ਖੇਤ", addFieldHeading: "ਨਵਾਂ ਖੇਤ ਜੋੜੋ",
+        lblConsent: "ਮੈਂ ਆਪਣੀ ਜਾਣਕਾਰੀ ਸੰਭਾਲਣ ਦੀ ਸਹਿਮਤੀ ਦਿੰਦਾ ਹਾਂ", btnSaveField: "ਸਹਿਮਤੀ ਨਾਲ ਸੇਵ ਕਰੋ",
+        weatherHeading: "ਮੌਸਮ ਤੇ ਤੂਫ਼ਾਨ ਚੇਤਾਵਨੀ", cycloneFormHeading: "ਤੂਫ਼ਾਨ ਤੋਂ ਬਾਅਦ ਦੀ ਜਾਣਕਾਰੀ",
+        historyHeading: "ਖੇਤ ਇਤਿਹਾਸ ਤੇ ਫਾਲੋ-ਅੱਪ", recentHeading: "ਤਾਜ਼ਾ ਰਿਕਾਰਡ",
+        btnDec: "✅ ਘਟਿਆ", btnInc: "⚠️ ਵਧਿਆ", btnSame: "➖ ਉਹੀ ਹੈ",
+        memoryHeading: "ਮੇਰਾ ਡੇਟਾ (Geniffy Memory)", btnDeleteOne: "ਮਿਟਾਓ", btnDeleteAll: "ਸਾਰਾ ਡੇਟਾ ਮਿਟਾਓ",
+        toastSeeded: "ਰਤਨ ਦਾ ਝੋਨੇ ਦਾ ਖੇਤ ਸੈੱਟ ਹੋ ਗਿਆ!", toastCycOn: "ਚੇਤਾਵਨੀ ਚਾਲੂ ਹੋਈ।", toastCycOff: "ਚੇਤਾਵਨੀ ਬੰਦ ਹੋਈ।",
+        cycloneBannerTitle: "⚠️ ਸਰਕਾਰੀ ਤੂਫ਼ਾਨ ਚੇਤਾਵਨੀ:",
+        weatherNormal: "{dist} ਇਲਾਕੇ ਵਿੱਚ ਅੱਜ ਮੌਸਮ ਆਮ ਹੈ।",
+        weatherCyclone: "{dist} ਇਲਾਕੇ ਵਿੱਚ ਤੂਫ਼ਾਨ ਦੀ ਚੇਤਾਵਨੀ ਹੈ।{flood} ਖਰਾਬ ਮੌਸਮ ਵਿੱਚ ਖੇਤ ਨਾ ਜਾਓ।",
+        weatherFloodNote: " ਪਹਿਲਾਂ ਪਾਣੀ ਭਰੇ ਖੇਤ ({fields}) ਦਾ ਧਿਆਨ ਰੱਖੋ।",
+        imdWarn: "ਸਰਕਾਰੀ ਚੇਤਾਵਨੀ ਦੇਖੋ (IMD)", imdNorm: "ਮੌਸਮ ਪੂਰਵ ਅਨੁਮਾਨ (IMD)",
+        fuLeafQ: "ਦਸ ਦਿਨ ਪਹਿਲਾਂ ਤੁਸੀਂ ਪੱਤਿਆਂ ਤੇ ਧੱਬਿਆਂ ਬਾਰੇ ਦੱਸਿਆ ਸੀ। ਹੁਣ ਘਟੇ ਹਨ ਜਾਂ ਵਧੇ?",
+        prompts: [
+          { label: "ਪੱਤਿਆਂ ਤੇ ਭੂਰੇ ਧੱਬੇ", text: "ਮੇਰੇ ਝੋਨੇ ਦੇ ਪੱਤਿਆਂ ਤੇ ਭੂਰੇ ਧੱਬੇ ਦਿਖ ਰਹੇ ਹਨ। ਕੀ ਕਰਾਂ?" },
+          { label: "ਖੇਤ ਵਿੱਚ ਪਾਣੀ ਖੜ੍ਹਾ", text: "ਖੇਤ ਵਿੱਚ ਮੀਂਹ ਦਾ ਪਾਣੀ ਖੜ੍ਹਾ ਹੈ।" },
+          { label: "ਪੌਦੇ ਪੀਲੇ ਪੈ ਰਹੇ", text: "ਝੋਨੇ ਦੀ ਪਨੀਰੀ ਪੀਲੀ ਪੈ ਰਹੀ ਹੈ।" }
+        ],
+        advice: {
+          unsafe: "ਤੂਫ਼ਾਨ ਦੀ ਚੇਤਾਵਨੀ ਜਾਰੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਖੇਤ ਨਾ ਜਾਓ ਅਤੇ ਸੁਰੱਖਿਅਤ ਰਹੋ।",
+          unsafeAct: "ਮੌਸਮ ਸਾਫ਼ ਹੋਣ ਤੇ ਹੀ ਖੇਤ ਦੇਖੋ।",
+          leaf: "ਧੱਬਿਆਂ ਦੇ ਕਈ ਕਾਰਨ ਹੋ ਸਕਦੇ ਹਨ; ਅੰਦਾਜ਼ੇ ਨਾਲ ਦਵਾਈ ਨਾ ਛਿੜਕੋ। ਅੱਜ ਦੁਪਹਿਰ ਫੋਟੋ ਲੈ ਕੇ ਖੇਤੀਬਾੜੀ ਸਹਾਇਕ ਨੂੰ ਦਿਖਾਓ।",
+          leafAct: "ਅੱਜ ਦੁਪਹਿਰ ਫੋਟੋ ਲੈ ਕੇ ਖੇਤੀਬਾੜੀ ਸਹਾਇਕ ਨੂੰ ਦਿਖਾਓ।",
+          water: "ਖੜ੍ਹਾ ਪਾਣੀ ਹੌਲੀ-ਹੌਲੀ ਬਾਹਰ ਕੱਢੋ। ਕੱਲ੍ਹ ਸਵੇਰੇ ਨਿਕਾਸ ਨਾਲੀ ਚੈੱਕ ਕਰੋ।",
+          waterAct: "ਕੱਲ੍ਹ ਸਵੇਰੇ ਨਿਕਾਸ ਨਾਲੀ ਚੈੱਕ ਕਰੋ।",
+          gen: "ਅੰਦਾਜ਼ੇ ਨਾਲ ਦਵਾਈ ਨਾ ਪਾਓ। ਕੱਲ੍ਹ ਸਵੇਰੇ ਖੇਤੀਬਾੜੀ ਸਹਾਇਕ ਨਾਲ ਗੱਲ ਕਰੋ।",
+          genAct: "ਕੱਲ੍ਹ ਸਵੇਰੇ ਖੇਤੀਬਾੜੀ ਸਹਾਇਕ ਨੂੰ ਮਿਲੋ।",
+          fuDec: "ਵਧੀਆ ਖ਼ਬਰ! ਅਗਲੇ 7 ਦਿਨ ਨਵੇਂ ਪੱਤਿਆਂ ਤੇ ਨਜ਼ਰ ਰੱਖੋ।", fuDecAct: "7 ਦਿਨਾਂ ਬਾਅਦ ਦੁਬਾਰਾ ਦੇਖੋ।",
+          fuInc: "ਸਮੱਸਿਆ ਵਧ ਗਈ ਹੈ; ਅੱਜ ਹੀ ਖੇਤੀਬਾੜੀ ਸਹਾਇਕ ਨੂੰ ਮਿਲੋ।", fuIncAct: "ਅੱਜ ਹੀ ਸਲਾਹ ਲਓ।",
+          fuSame: "ਸਥਿਤੀ ਉਹੀ ਹੋਵੇ ਤਾਂ 3 ਦਿਨ ਨਿਗਰਾਨੀ ਰੱਖੋ।", fuSameAct: "3 ਦਿਨਾਂ ਬਾਅਦ ਦੱਸੋ।"
+        }
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) || "bn";
+    if (!I18N[currentLang]) currentLang = "bn";
+    let currentTab = "speak";
     let useLocalMode = true;
     let cycloneDemoActive = false;
+    let lastAdviceState = null;
+    let lastFollowUpState = null;
     let lastAdviceText = "";
+
+    function t(key, vars = null) {
+      const pack = I18N[currentLang] || I18N.en;
+      let val = pack[key];
+      if (val === undefined) val = I18N.en[key];
+      if (val === undefined) val = I18N.bn[key];
+      if (typeof val === "string" && vars) {
+        Object.keys(vars).forEach(k => {
+          val = val.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
+        });
+      }
+      return val;
+    }
+
+    function adv(key) {
+      const pack = I18N[currentLang] || I18N.en;
+      return (pack.advice && pack.advice[key]) || I18N.en.advice[key];
+    }
 
     function escapeHtml(value) {
       return String(value ?? "")
@@ -520,11 +1299,9 @@
     function formatTime(iso) {
       if (!iso) return "";
       try {
-        return new Date(iso).toLocaleString("bn-BD", {
-          day: "numeric",
-          month: "short",
-          hour: "2-digit",
-          minute: "2-digit"
+        const locale = (I18N[currentLang] && I18N[currentLang].speechLang) || "en-IN";
+        return new Date(iso).toLocaleString(locale, {
+          day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
         });
       } catch {
         return iso;
@@ -532,11 +1309,42 @@
     }
 
     function makeId(prefix) {
-      const rand = Math.random().toString(16).slice(2, 10);
-      return `${prefix}-${rand}`;
+      return `${prefix}-${Math.random().toString(16).slice(2, 10)}`;
     }
 
-    /* ---------- In-browser Geniffy/FastAPI fallback engine (used on GitHub Pages) ---------- */
+    function populateLanguageSelector() {
+      const sel = document.getElementById("lang-select");
+      sel.innerHTML = Object.entries(I18N)
+        .map(([code, pack]) => `<option value="${code}">${escapeHtml(pack.name)}</option>`)
+        .join("");
+      sel.value = currentLang;
+      sel.addEventListener("change", () => {
+        currentLang = sel.value;
+        localStorage.setItem(LANG_KEY, currentLang);
+        applyLanguage();
+        showToast(t("appTitle") + " — " + I18N[currentLang].name);
+      });
+    }
+
+    function classifyProblem(message) {
+      const text = (message || "").trim().toLowerCase();
+      const leafWords = [
+        "দাগ", "বাদামি", "পাতা", "spot", "leaf", "blight", "brown",
+        "धब्बे", "पत्त", "भूरे", "দাগ", "ମୁଗା", "ଦାଗ", "ପତ୍ର",
+        "புள்ளி", "இலை", "మచ్చ", "ఆకు", "डाग", "पान", "ડાઘ", "પાન",
+        "ಚುಕ್ಕೆ", "ಎಲೆ", "പാട്", "ഇല", "ਧੱਬੇ", "ਪੱਤ"
+      ];
+      const waterWords = [
+        "জল", "পানি", "জমে", "বন্যা", "flood", "water", "standing",
+        "पानी", "जल", "बाढ़", "পানী", "ପାଣି", "நீர்", "வெள்ளம்",
+        "నీరు", "వరద", "पाणी", "પાણી", "ನೀರು", "വെള്ളം", "ਪਾਣੀ"
+      ];
+      if (leafWords.some(k => text.includes(k))) return "leaf";
+      if (waterWords.some(k => text.includes(k))) return "water";
+      return "general";
+    }
+
+    /* ---------- In-browser Geniffy/FastAPI fallback engine ---------- */
     const localEngine = {
       loadSpace(farmerId) {
         try {
@@ -587,8 +1395,7 @@
         let pending = null;
         if (reports.length) {
           const latest = reports[reports.length - 1];
-          const reportId = latest.payload.report_id;
-          const resolved = followUps.some(f => f.payload.report_id === reportId);
+          const resolved = followUps.some(f => f.payload.report_id === latest.payload.report_id);
           if (!resolved) pending = latest;
         }
         return {
@@ -604,16 +1411,11 @@
       },
       getWeather(district = "South 24 Parganas", floodProneFields = []) {
         if (this.isCycloneActive()) {
-          const reminder = floodProneFields.length
-            ? ` আপনার আগে প্লাবিত জমি (${floodProneFields.join(", ")}) নিয়ে সতর্ক থাকুন।`
-            : "";
           return {
             district,
             unsafe_weather: true,
-            summary_bn: `${district} এলাকায় ঘূর্ণিঝড়ের সরকারি সতর্কতা জারি হয়েছে।${reminder} দুর্যোগের সময় মাঠে যাবেন না।`,
-            summary_en: `Official cyclone warning active for ${district}. Do not visit fields during unsafe weather.`,
+            floodProneFields,
             official_guidance_url: "https://mausam.imd.gov.in/",
-            official_guidance_label_bn: "সরকারি আবহাওয়া সতর্কতা দেখুন (IMD)",
             temperature_c: 27,
             rain_chance_pct: 90
           };
@@ -621,100 +1423,10 @@
         return {
           district,
           unsafe_weather: false,
-          summary_bn: `${district} এলাকায় আজ আবহাওয়া স্বাভাবিক। বিকেলে হালকা মেঘ থাকতে পারে।`,
-          summary_en: `Weather in ${district} is normal today. Light clouds expected in the afternoon.`,
+          floodProneFields: [],
           official_guidance_url: "https://mausam.imd.gov.in/",
-          official_guidance_label_bn: "সরকারি আবহাওয়া পূর্বাভাস (IMD)",
           temperature_c: 31,
           rain_chance_pct: 20
-        };
-      },
-      generateProblemAdvice(messageBn, briefing, weather, reportId) {
-        if (weather.unsafe_weather) {
-          return {
-            advice_bn: "এখন আপনার এলাকায় ঘূর্ণিঝড়/দুর্যোগের সতর্কতা রয়েছে। দয়া করে এখন মাঠে যাবেন না এবং নিরাপদ স্থানে থাকুন।",
-            advice_en: "An official severe weather warning is active in your area. Do not visit the field right now; stay safe.",
-            timed_action_bn: "আবহাওয়া স্বাভাবিক হলে তবেই জমির অবস্থা দেখুন।",
-            refer_extension_worker: false,
-            follow_up_days: 2,
-            briefing_used: briefing,
-            weather_warning: weather,
-            report_id: reportId
-          };
-        }
-        const text = (messageBn || "").trim().toLowerCase();
-        const leafWords = ["দাগ", "বাদামি", "পাতা", "spot", "leaf", "blight"];
-        const waterWords = ["জল", "পানি", "জমে", "বন্যা", "flood", "water"];
-
-        if (leafWords.some(k => text.includes(k))) {
-          return {
-            advice_bn: "পাতায় দাগের একাধিক কারণ থাকতে পারে, তাই অনুমান করে কোনো কীটনাশক দেবেন না। আজ বিকেলে আক্রান্ত পাতার ছবি তুলে কৃষি সহায়ককে দেখান।",
-            advice_en: "Leaf spots can have several causes, so avoid guessing a pesticide. This afternoon, photograph the affected leaves and show them to an agricultural extension worker.",
-            timed_action_bn: "আজ বিকেলে আক্রান্ত পাতার ছবি তুলে কৃষি সহায়ককে দেখান।",
-            refer_extension_worker: true,
-            follow_up_days: 10,
-            briefing_used: briefing,
-            weather_warning: weather,
-            report_id: reportId
-          };
-        }
-        if (waterWords.some(k => text.includes(k))) {
-          return {
-            advice_bn: "জমিতে জমে থাকা জল ধীরে ধীরে বের করার ব্যবস্থা করুন। আবহাওয়া নিরাপদ থাকলে কাল সকালে আলের মুখ পরীক্ষা করুন।",
-            advice_en: "Arrange to drain standing water gradually. If weather is safe, check the bund outlets tomorrow morning.",
-            timed_action_bn: "কাল সকালে জমির আলের জল নিকাশি নালা পরীক্ষা করুন।",
-            refer_extension_worker: false,
-            follow_up_days: 3,
-            briefing_used: briefing,
-            weather_warning: weather,
-            report_id: reportId
-          };
-        }
-        return {
-          advice_bn: "সমস্যাটি নিশ্চিত করতে অনুমান করে ওষুধ দেবেন না। আগামীকাল সকালে জমির আক্রান্ত অংশের ছবি তুলে স্থানীয় কৃষি সহায়কের সাথে কথা বলুন।",
-          advice_en: "Avoid guessing treatments. Tomorrow morning, take a photo of the affected crop and consult your local agricultural extension worker.",
-          timed_action_bn: "আগামীকাল সকালে ছবি তুলে কৃষি সহায়কের সাথে কথা বলুন।",
-          refer_extension_worker: true,
-          follow_up_days: 7,
-          briefing_used: briefing,
-          weather_warning: weather,
-          report_id: reportId
-        };
-      },
-      generateFollowUpAdvice(outcome, briefing, weather, reportId) {
-        if (outcome === "decreased") {
-          return {
-            advice_bn: "ভালো খবর! আপনার জমির অবস্থা উন্নতির দিকে। আগামী ৭ দিন জমিতে জল ও নতুন পাতা নজরদারিতে রাখুন।",
-            advice_en: "Good news! The symptoms have decreased. Keep monitoring water levels and new leaves over the next 7 days.",
-            timed_action_bn: "৭ দিন পর আবার জমির নতুন পাতা পরীক্ষা করুন।",
-            refer_extension_worker: false,
-            follow_up_days: 7,
-            briefing_used: briefing,
-            weather_warning: weather,
-            report_id: reportId
-          };
-        }
-        if (outcome === "increased") {
-          return {
-            advice_bn: "দাগ বা সমস্যা বেড়েছে বলে অনুমান করে কোনো ওষুধ দেবেন না। আজই আক্রান্ত পাতার ছবি ও নমুনা নিয়ে স্থানীয় কৃষি সহায়কের কাছে যান।",
-            advice_en: "Since symptoms have increased, do not guess a treatment. Visit your local agricultural extension worker today with photos and a sample.",
-            timed_action_bn: "আজই কৃষি সহায়কের সাথে দেখা করে পরামর্শ নিন।",
-            refer_extension_worker: true,
-            follow_up_days: 3,
-            briefing_used: briefing,
-            weather_warning: weather,
-            report_id: reportId
-          };
-        }
-        return {
-          advice_bn: "অবস্থা একই থাকলে আগামী ৩ দিন পর্যবেক্ষণ করুন এবং প্রয়োজনে কৃষি সহায়কের পরামর্শ নিন।",
-          advice_en: "If unchanged, observe for the next 3 days and consult an agricultural extension worker if needed.",
-          timed_action_bn: "৩ দিন পর আবার অবস্থা দেখে জানান।",
-          refer_extension_worker: true,
-          follow_up_days: 3,
-          briefing_used: briefing,
-          weather_warning: weather,
-          report_id: reportId
         };
       },
       seedRatan() {
@@ -765,51 +1477,28 @@
           const timer = setTimeout(() => controller.abort(), 1200);
           const res = await fetch("/api/health", { signal: controller.signal });
           clearTimeout(timer);
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.status === "ok") {
-              useLocalMode = false;
-            }
+          if (res.ok && (await res.json()).status === "ok") {
+            useLocalMode = false;
           }
         } catch {
           useLocalMode = true;
         }
       }
-
-      const badge = document.getElementById("mode-badge");
-      if (useLocalMode) {
-        badge.textContent = "লাইভ ওয়েব অ্যাপ · ব্রাউজার মেমোরি মোড";
-        cycloneDemoActive = localEngine.isCycloneActive();
-      } else {
-        badge.textContent = "লাইভ FastAPI সার্ভার সংযুক্ত";
-      }
-      updateCycloneButton();
+      if (useLocalMode) cycloneDemoActive = localEngine.isCycloneActive();
     }
 
     async function apiGetFields() {
-      if (!useLocalMode) {
-        const res = await fetch(`/api/fields/${FARMER_ID}`);
-        return res.json();
-      }
+      if (!useLocalMode) return (await fetch(`/api/fields/${FARMER_ID}`)).json();
       return { farmer_id: FARMER_ID, fields: localEngine.getBriefing(FARMER_ID).fields };
     }
-
     async function apiSeedRatan() {
-      if (!useLocalMode) {
-        const res = await fetch("/api/demo/seed-ratan", { method: "POST" });
-        return res.json();
-      }
+      if (!useLocalMode) return (await fetch("/api/demo/seed-ratan", { method: "POST" })).json();
       return localEngine.seedRatan();
     }
-
     async function apiToggleCyclone(active) {
-      if (!useLocalMode) {
-        const res = await fetch(`/api/demo/cyclone?active=${active}`, { method: "POST" });
-        return res.json();
-      }
+      if (!useLocalMode) return (await fetch(`/api/demo/cyclone?active=${active}`, { method: "POST" })).json();
       return localEngine.setCycloneActive(active);
     }
-
     async function apiSaveConsent(profile) {
       if (!useLocalMode) {
         const res = await fetch("/api/consent", {
@@ -820,10 +1509,9 @@
         if (!res.ok) throw new Error((await res.json()).detail || "Consent error");
         return res.json();
       }
-      if (!profile.consent_given) throw new Error("সম্মতি ছাড়া তথ্য সংরক্ষণ করা যাবে না।");
+      if (!profile.consent_given) throw new Error(t("toastConsent"));
       return { status: "saved", profile: localEngine.saveProfile(profile.farmer_id, profile) };
     }
-
     async function apiAddField(payload) {
       if (!useLocalMode) {
         const res = await fetch("/api/fields", {
@@ -834,27 +1522,26 @@
         if (!res.ok) throw new Error((await res.json()).detail || "Field error");
         return res.json();
       }
-      const record = {
-        ...payload,
-        field_id: makeId("field"),
-        created_at: new Date().toISOString()
-      };
+      const record = { ...payload, field_id: makeId("field"), created_at: new Date().toISOString() };
       const entry = localEngine.saveMemory(payload.farmer_id, "field", record);
       return { status: "saved", field: record, memory_id: entry.memory_id };
     }
-
     async function apiReportProblem(payload) {
+      const kind = classifyProblem(payload.message_bn);
       if (!useLocalMode) {
         const res = await fetch("/api/report", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        return res.json();
+        const data = await res.json();
+        return {
+          ...data,
+          semantic_kind: data.weather_warning && data.weather_warning.unsafe_weather ? "unsafe" : kind
+        };
       }
       const briefing = localEngine.getBriefing(payload.farmer_id, payload.field_id);
-      const profile = briefing.profile || {};
-      const district = profile.district || "South 24 Parganas";
+      const district = (briefing.profile && briefing.profile.district) || "South 24 Parganas";
       const floodFields = briefing.fields.filter(f => f.flood_prone).map(f => f.field_name);
       const weather = localEngine.getWeather(district, floodFields);
       const reportId = makeId("rep");
@@ -863,20 +1550,25 @@
         field_id: payload.field_id,
         message_bn: payload.message_bn
       });
-      return localEngine.generateProblemAdvice(payload.message_bn, briefing, weather, reportId);
+      const semantic = weather.unsafe_weather ? "unsafe" : kind;
+      return {
+        semantic_kind: semantic,
+        follow_up_days: semantic === "leaf" ? 10 : semantic === "water" ? 3 : semantic === "unsafe" ? 2 : 7,
+        weather_warning: weather,
+        report_id: reportId
+      };
     }
-
     async function apiGetWeather() {
       if (!useLocalMode) {
-        const res = await fetch(`/api/weather/${FARMER_ID}`);
-        return res.json();
+        const w = await (await fetch(`/api/weather/${FARMER_ID}`)).json();
+        const fields = (await apiGetFields()).fields || [];
+        return { ...w, floodProneFields: fields.filter(f => f.flood_prone).map(f => f.field_name) };
       }
       const briefing = localEngine.getBriefing(FARMER_ID);
       const district = (briefing.profile && briefing.profile.district) || "South 24 Parganas";
       const floodFields = briefing.fields.filter(f => f.flood_prone).map(f => f.field_name);
       return localEngine.getWeather(district, floodFields);
     }
-
     async function apiCycloneReport(payload) {
       if (!useLocalMode) {
         const res = await fetch("/api/cyclone-report", {
@@ -887,69 +1579,176 @@
         return res.json();
       }
       const entry = localEngine.saveMemory(payload.farmer_id, "cyclone_report", payload);
-      return {
-        status: "saved",
-        memory_id: entry.memory_id,
-        message_bn: "ঝড়-পরবর্তী জমির তথ্য সংরক্ষণ করা হয়েছে।"
-      };
+      return { status: "saved", memory_id: entry.memory_id };
     }
-
     async function apiGetBriefing() {
-      if (!useLocalMode) {
-        const res = await fetch(`/api/briefing/${FARMER_ID}`);
-        return res.json();
-      }
-      const briefing = localEngine.getBriefing(FARMER_ID);
-      const pending = briefing.pending_follow_up;
-      let followUpQuestionBn = null;
-      if (pending) {
-        const isLeaf = (pending.payload.message_bn || "").includes("দাগ");
-        followUpQuestionBn = isLeaf
-          ? "দশ দিন আগে আপনি পাতায় দাগের কথা বলেছিলেন। এখন দাগ কমেছে, নাকি বেড়েছে?"
-          : "আগে আপনি জমির সমস্যার কথা বলেছিলেন। এখন কি তা কমেছে, নাকি বেড়েছে?";
-      }
-      return { briefing, follow_up_question_bn: followUpQuestionBn };
+      if (!useLocalMode) return (await fetch(`/api/briefing/${FARMER_ID}`)).json();
+      return { briefing: localEngine.getBriefing(FARMER_ID) };
     }
-
     async function apiFollowUp(payload) {
       if (!useLocalMode) {
-        const res = await fetch("/api/follow-up", {
+        await fetch("/api/follow-up", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        return res.json();
+      } else {
+        localEngine.saveMemory(payload.farmer_id, "follow_up", payload);
       }
-      const briefing = localEngine.getBriefing(payload.farmer_id, payload.field_id);
-      const district = (briefing.profile && briefing.profile.district) || "South 24 Parganas";
-      const floodFields = briefing.fields.filter(f => f.flood_prone).map(f => f.field_name);
-      const weather = localEngine.getWeather(district, floodFields);
-      localEngine.saveMemory(payload.farmer_id, "follow_up", payload);
-      return localEngine.generateFollowUpAdvice(payload.outcome, briefing, weather, payload.report_id);
+      return { outcome: payload.outcome };
     }
-
     async function apiGetMemory() {
-      if (!useLocalMode) {
-        const res = await fetch(`/api/memory/${FARMER_ID}`);
-        return res.json();
-      }
+      if (!useLocalMode) return (await fetch(`/api/memory/${FARMER_ID}`)).json();
       const space = localEngine.loadSpace(FARMER_ID);
       return { farmer_id: FARMER_ID, profile: space.profile, memories: space.memories || [] };
     }
-
     async function apiDeleteMemory(memoryId = null) {
       if (!useLocalMode) {
         const url = memoryId
           ? `/api/memory/${FARMER_ID}?memory_id=${encodeURIComponent(memoryId)}`
           : `/api/memory/${FARMER_ID}`;
-        const res = await fetch(url, { method: "DELETE" });
-        return res.json();
+        return (await fetch(url, { method: "DELETE" })).json();
       }
       return localEngine.deleteMemory(FARMER_ID, memoryId);
     }
 
-    /* ---------- UI Handlers ---------- */
+    /* ---------- Render Helpers ---------- */
+    function renderLocalizedAdvice(state) {
+      const box = document.getElementById("advice-output");
+      if (!state) {
+        box.classList.add("hidden");
+        return;
+      }
+      const map = {
+        unsafe: ["unsafe", "unsafeAct"],
+        leaf: ["leaf", "leafAct"],
+        water: ["water", "waterAct"],
+        general: ["gen", "genAct"]
+      };
+      const [msgKey, actKey] = map[state.semantic_kind] || map.general;
+      const msg = adv(msgKey);
+      const act = adv(actKey);
+      const enSub = currentLang !== "en" ? `<div class="muted" style="margin:6px 0 8px;">${escapeHtml(I18N.en.advice[msgKey])}</div>` : "";
+      lastAdviceText = msg;
+
+      box.className = state.semantic_kind === "unsafe" ? "warn-box" : "advice-box";
+      box.innerHTML = `
+        <strong>${escapeHtml(t("adviceLabel"))}</strong><br/>${escapeHtml(msg)}<br/>
+        ${enSub}
+        <strong>${escapeHtml(t("actionLabel"))}</strong> ${escapeHtml(act)}
+        ${state.follow_up_days ? `<br/><small>${escapeHtml(t("followUpDays", { d: state.follow_up_days }))}</small>` : ""}
+        <div>
+          <button type="button" class="secondary-btn" onclick="replayLastAdvice()">${escapeHtml(t("btnListen"))}</button>
+          <button type="button" class="secondary-btn" onclick="openFollowUpDemo()">${escapeHtml(t("btnViewHistory"))}</button>
+        </div>
+      `;
+    }
+
+    function renderLocalizedFollowUpAdvice(outcome) {
+      const box = document.getElementById("followup-advice");
+      if (!outcome) {
+        box.classList.add("hidden");
+        return;
+      }
+      const map = {
+        decreased: ["fuDec", "fuDecAct"],
+        increased: ["fuInc", "fuIncAct"],
+        same: ["fuSame", "fuSameAct"]
+      };
+      const [msgKey, actKey] = map[outcome] || map.same;
+      const msg = adv(msgKey);
+      lastAdviceText = msg;
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <strong>${escapeHtml(t("fuAdviceTitle"))}</strong><br/>${escapeHtml(msg)}<br/>
+        <strong>${escapeHtml(t("fuActionTitle"))}</strong> ${escapeHtml(adv(actKey))}
+      `;
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.title = `${t("appTitle")} — ${t("subtitle")}`;
+      document.getElementById("hdr-title").textContent = t("appTitle");
+      document.getElementById("hdr-subtitle").textContent = t("subtitle");
+      document.getElementById("mode-badge").textContent = useLocalMode ? t("modeLocal") : t("modeServer");
+
+      document.getElementById("demo-title").textContent = t("demoTitle");
+      document.getElementById("btn-seed").textContent = t("btnSeed");
+      document.getElementById("btn-followup-demo").textContent = t("btnFollowUpDemo");
+      updateCycloneButton();
+
+      document.getElementById("nav-speak").textContent = t("navSpeak");
+      document.getElementById("nav-fields").textContent = t("navFields");
+      document.getElementById("nav-problem").textContent = t("navProblem");
+      document.getElementById("nav-weather").textContent = t("navWeather");
+      document.getElementById("nav-history").textContent = t("navHistory");
+      document.getElementById("nav-memory").textContent = t("navMemory");
+
+      document.getElementById("speak-heading").textContent = currentTab === "problem" ? t("probHeading") : t("speakHeading");
+      document.getElementById("speak-subtitle").textContent = currentTab === "problem" ? t("probSub") : t("speakSub");
+      document.getElementById("lbl-select-field").textContent = t("lblSelectField");
+      document.getElementById("mic-btn").textContent = t("micBtn");
+      document.getElementById("lbl-problem-text").textContent = t("lblProblem");
+      document.getElementById("problem-text").placeholder = t("probPlaceholder");
+      document.getElementById("btn-get-advice").textContent = t("btnAdvice");
+
+      const chips = t("prompts") || [];
+      const chipWrap = document.getElementById("prompt-chips");
+      chipWrap.innerHTML = chips.map((c, idx) =>
+        `<button type="button" class="chip" data-chip-idx="${idx}">${escapeHtml(c.label)}</button>`
+      ).join("");
+      chipWrap.querySelectorAll("button[data-chip-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("problem-text").value = chips[Number(btn.dataset.chipIdx)].text;
+        });
+      });
+
+      document.getElementById("fields-heading").textContent = t("fieldsHeading");
+      document.getElementById("add-field-heading").textContent = t("addFieldHeading");
+      document.getElementById("lbl-field-name").textContent = t("lblFieldName");
+      document.getElementById("new-field-name").placeholder = t("phFieldName");
+      document.getElementById("lbl-crop").textContent = t("lblCrop");
+      document.getElementById("lbl-sowing").textContent = t("lblSowing");
+      document.getElementById("lbl-soil").textContent = t("lblSoil");
+      document.getElementById("lbl-damage").textContent = t("lblDamage");
+      document.getElementById("new-damage").placeholder = t("phDamage");
+      document.getElementById("lbl-flood-prone").textContent = t("lblFlood");
+      document.getElementById("lbl-consent").textContent = t("lblConsent");
+      document.getElementById("btn-save-field").textContent = t("btnSaveField");
+
+      document.getElementById("weather-heading").textContent = t("weatherHeading");
+      document.getElementById("cyclone-form-heading").textContent = t("cycloneFormHeading");
+      document.getElementById("lbl-cyclone-field").textContent = t("lblSelectField");
+      document.getElementById("lbl-cyclone-water").textContent = t("lblWater");
+      document.getElementById("opt-water-no").textContent = t("optNo");
+      document.getElementById("opt-water-yes").textContent = t("optYes");
+      document.getElementById("lbl-cyclone-damage").textContent = t("lblDmgLevel");
+      document.getElementById("opt-dmg-none").textContent = t("dmgNone");
+      document.getElementById("opt-dmg-partial").textContent = t("dmgPartial");
+      document.getElementById("opt-dmg-severe").textContent = t("dmgSevere");
+      document.getElementById("lbl-cyclone-notes").textContent = t("lblNotes");
+      document.getElementById("cyclone-notes").placeholder = t("phNotes");
+      document.getElementById("btn-save-cyclone").textContent = t("btnSaveCyclone");
+
+      document.getElementById("history-heading").textContent = t("historyHeading");
+      document.getElementById("recent-heading").textContent = t("recentHeading");
+      document.getElementById("memory-heading").textContent = t("memoryHeading");
+      document.getElementById("memory-subtitle").textContent = t("memorySub");
+      document.getElementById("btn-delete-all").textContent = t("btnDeleteAll");
+
+      if (lastAdviceState) renderLocalizedAdvice(lastAdviceState);
+      if (lastFollowUpState) renderLocalizedFollowUpAdvice(lastFollowUpState);
+
+      loadFields();
+      refreshCycloneBanner();
+      if (currentTab === "weather") loadWeather();
+      if (currentTab === "history") loadBriefing();
+      if (currentTab === "memory") loadMemory();
+    }
+
+    /* ---------- UI Event Handlers ---------- */
     function showTab(tab, btn) {
+      currentTab = tab;
       document.querySelectorAll(".big-btn").forEach(b => b.classList.remove("active"));
       const activeBtn = btn || document.querySelector(`.big-btn[data-tab="${tab}"]`);
       if (activeBtn) activeBtn.classList.add("active");
@@ -959,13 +1758,8 @@
         document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
       });
 
-      if (tab === "problem") {
-        document.getElementById("speak-heading").textContent = "ফসলের সমস্যা জানান";
-        document.getElementById("speak-subtitle").textContent = "জমি বেছে নিয়ে সমস্যার বিবরণ দিন—অ্যাপ পুরোনো রেকর্ড ও আবহাওয়া দেখে একটি সময়মতো পরামর্শ দেবে।";
-      } else if (tab === "speak") {
-        document.getElementById("speak-heading").textContent = "বাংলায় কথা বলুন বা লিখুন";
-        document.getElementById("speak-subtitle").textContent = "মাইক্রোফোনে চাপ দিয়ে বাংলায় আপনার সমস্যার কথা বলুন অথবা নিচে লিখুন।";
-      }
+      document.getElementById("speak-heading").textContent = tab === "problem" ? t("probHeading") : t("speakHeading");
+      document.getElementById("speak-subtitle").textContent = tab === "problem" ? t("probSub") : t("speakSub");
 
       if (target === "fields" || target === "speak" || target === "weather") loadFields();
       if (target === "weather") loadWeather();
@@ -977,22 +1771,18 @@
       showTab("history");
     }
 
-    function useSamplePrompt(text) {
-      document.getElementById("problem-text").value = text;
-    }
-
-    function speakBengali(text) {
+    function speakText(text) {
       if (!text || !("speechSynthesis" in window)) return;
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "bn-IN";
+        utter.lang = (I18N[currentLang] && I18N[currentLang].speechLang) || "en-IN";
         window.speechSynthesis.speak(utter);
       } catch {}
     }
 
     function replayLastAdvice() {
-      speakBengali(lastAdviceText);
+      speakText(lastAdviceText);
     }
 
     function startVoiceInput() {
@@ -1001,40 +1791,49 @@
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
       if (!SpeechRecognition) {
-        statusEl.textContent = "এই ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়। অনুগ্রহ করে নিচে বাংলায় লিখুন বা নমুনা বাটন চাপুন।";
+        statusEl.textContent = t("micUnsupported");
         statusEl.classList.remove("hidden");
         return;
       }
 
       const rec = new SpeechRecognition();
-      rec.lang = "bn-IN";
+      rec.lang = (I18N[currentLang] && I18N[currentLang].speechLang) || "en-IN";
       rec.interimResults = false;
       rec.maxAlternatives = 1;
 
       micBtn.classList.add("listening");
-      micBtn.textContent = "🔴 শুনছি... বাংলায় বলুন";
-      statusEl.textContent = "কথা বলা শেষ হলে লেখাটি নিচের ঘরে চলে আসবে।";
+      micBtn.textContent = t("micListening");
+      statusEl.textContent = t("micHint");
       statusEl.classList.remove("hidden");
 
       rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        document.getElementById("problem-text").value = transcript;
-        statusEl.textContent = "আপনার কথা নেওয়া হয়েছে। এখন 'পরামর্শ নিন' বাটনে চাপুন।";
+        document.getElementById("problem-text").value = e.results[0][0].transcript;
+        statusEl.textContent = t("micCaptured");
       };
       rec.onerror = () => {
-        statusEl.textContent = "ভয়েস শোনা যায়নি। নিচে লিখেও সমস্যা জানাতে পারেন।";
+        statusEl.textContent = t("micError");
       };
       rec.onend = () => {
         micBtn.classList.remove("listening");
-        micBtn.textContent = "🎤 মাইক্রোফোনে বলুন (বাংলা)";
+        micBtn.textContent = t("micBtn");
       };
       rec.start();
     }
 
     function updateCycloneButton() {
       const btn = document.getElementById("btn-cyclone");
-      btn.textContent = cycloneDemoActive ? "ঘূর্ণিঝড় সতর্কতা: চালু" : "ঘূর্ণিঝড় সতর্কতা: বন্ধ";
+      btn.textContent = cycloneDemoActive ? t("btnCycloneOn") : t("btnCycloneOff");
       btn.classList.toggle("cyclone-on", cycloneDemoActive);
+    }
+
+    function buildWeatherText(w) {
+      const dist = w.district || "South 24 Parganas";
+      if (w.unsafe_weather) {
+        const floodList = w.floodProneFields || [];
+        const flood = floodList.length ? t("weatherFloodNote", { fields: floodList.join(", ") }) : "";
+        return t("weatherCyclone", { dist, flood });
+      }
+      return t("weatherNormal", { dist });
     }
 
     async function refreshCycloneBanner() {
@@ -1045,8 +1844,8 @@
       if (w.unsafe_weather) {
         banner.classList.remove("hidden");
         banner.innerHTML = `
-          <strong>⚠️ ঘূর্ণিঝড়ের সরকারি সতর্কতা:</strong> ${escapeHtml(w.summary_bn)}
-          <a href="${escapeHtml(w.official_guidance_url)}" target="_blank" rel="noopener">${escapeHtml(w.official_guidance_label_bn)}</a>
+          <strong>${escapeHtml(t("cycloneBannerTitle"))}</strong> ${escapeHtml(buildWeatherText(w))}
+          <a href="${escapeHtml(w.official_guidance_url)}" target="_blank" rel="noopener">${escapeHtml(t("imdWarn"))}</a>
         `;
       } else {
         banner.classList.add("hidden");
@@ -1058,7 +1857,7 @@
       await apiSeedRatan();
       await loadFields();
       await refreshCycloneBanner();
-      showToast("রতনের প্রোফাইল ও ধানের জমি সেট করা হয়েছে!");
+      showToast(t("toastSeeded"));
     }
 
     async function toggleCyclone() {
@@ -1066,7 +1865,7 @@
       await apiToggleCyclone(cycloneDemoActive);
       const w = await refreshCycloneBanner();
       loadWeather(w);
-      showToast(cycloneDemoActive ? "ঘূর্ণিঝড় সতর্কতা চালু হয়েছে।" : "ঘূর্ণিঝড় সতর্কতা বন্ধ হয়েছে।");
+      showToast(cycloneDemoActive ? t("toastCycOn") : t("toastCycOff"));
     }
 
     async function loadFields() {
@@ -1079,10 +1878,10 @@
       list.innerHTML = "";
 
       if (!data.fields.length) {
-        const opt = `<option value="field-ratan-paddy">উত্তর পাড়ার ধান জমি (ডেমো ডিফল্ট)</option>`;
+        const opt = `<option value="field-ratan-paddy">উত্তর পাড়ার ধান জমি (Demo)</option>`;
         sel.innerHTML = opt;
         cycSel.innerHTML = opt;
-        list.innerHTML = `<p class="muted">এখনও কোনো জমি যোগ করা হয়নি। উপরের <strong>১. রতনের জমি সেট করুন</strong> বাটন চাপুন অথবা নিচের ফর্ম পূরণ করুন।</p>`;
+        list.innerHTML = `<p class="muted">${escapeHtml(t("noFields"))}</p>`;
         return;
       }
 
@@ -1090,22 +1889,21 @@
         const opt = `<option value="${escapeHtml(f.field_id)}">${escapeHtml(f.field_name)} (${escapeHtml(f.crop)})</option>`;
         sel.innerHTML += opt;
         cycSel.innerHTML += opt;
-        const floodBadge = f.flood_prone ? `<span class="tag warn">আগে প্লাবিত</span>` : "";
+        const floodBadge = f.flood_prone ? `<span class="tag warn">${escapeHtml(t("floodBadge"))}</span>` : "";
         list.innerHTML += `
           <div class="memory-item">
             <strong>${escapeHtml(f.field_name)}</strong> ${floodBadge}<br/>
-            ফসল: ${escapeHtml(f.crop)} | মাটি: ${escapeHtml(f.soil_type)}<br/>
-            বপনের তারিখ: ${escapeHtml(f.sowing_date)}<br/>
-            আগের ক্ষতি: ${escapeHtml(f.earlier_damage || "নেই")}
+            ${escapeHtml(t("cropLabel"))}: ${escapeHtml(f.crop)} | ${escapeHtml(t("soilLabel"))}: ${escapeHtml(f.soil_type)}<br/>
+            ${escapeHtml(t("sowingLabel"))}: ${escapeHtml(f.sowing_date)}<br/>
+            ${escapeHtml(t("prevDamageLabel"))}: ${escapeHtml(f.earlier_damage || t("none"))}
           </div>
         `;
       });
     }
 
     async function addField() {
-      const consent = document.getElementById("consent-check").checked;
-      if (!consent) {
-        showToast("তথ্য সংরক্ষণের জন্য সম্মতি টিক দিন।");
+      if (!document.getElementById("consent-check").checked) {
+        showToast(t("toastConsent"));
         return;
       }
       try {
@@ -1117,10 +1915,10 @@
         });
         await apiAddField({
           farmer_id: FARMER_ID,
-          field_name: document.getElementById("new-field-name").value.trim() || "নতুন জমি",
+          field_name: document.getElementById("new-field-name").value.trim() || "New Field",
           crop: document.getElementById("new-crop").value.trim() || "ধান (Paddy)",
           sowing_date: document.getElementById("new-sowing").value,
-          soil_type: document.getElementById("new-soil").value.trim() || "দোআঁশ মাটি",
+          soil_type: document.getElementById("new-soil").value.trim() || "Loamy",
           earlier_damage: document.getElementById("new-damage").value.trim() || null,
           flood_prone: document.getElementById("new-flood-prone").checked
         });
@@ -1128,9 +1926,9 @@
         document.getElementById("new-damage").value = "";
         document.getElementById("new-flood-prone").checked = false;
         await loadFields();
-        showToast("সম্মতিসহ জমি সংরক্ষণ করা হয়েছে!");
+        showToast(t("toastFieldSaved"));
       } catch (err) {
-        showToast(err.message || "জমি সংরক্ষণ করা যায়নি।");
+        showToast(err.message || "Error");
       }
     }
 
@@ -1138,30 +1936,13 @@
       const fieldId = document.getElementById("problem-field").value || "field-ratan-paddy";
       const messageBn = document.getElementById("problem-text").value.trim();
       if (!messageBn) {
-        showToast("অনুগ্রহ করে সমস্যাটি লিখুন বা মাইক্রোফোনে বলুন।");
+        showToast(t("toastNeedProblem"));
         return;
       }
-
-      const data = await apiReportProblem({
-        farmer_id: FARMER_ID,
-        field_id: fieldId,
-        message_bn: messageBn
-      });
-      lastAdviceText = data.advice_bn;
-
-      const box = document.getElementById("advice-output");
-      box.className = data.weather_warning && data.weather_warning.unsafe_weather ? "warn-box" : "advice-box";
-      box.innerHTML = `
-        <strong>পরামর্শ:</strong><br/>${escapeHtml(data.advice_bn)}<br/>
-        <div class="muted" style="margin:6px 0 8px;">${escapeHtml(data.advice_en)}</div>
-        <strong>পরবর্তী পদক্ষেপ:</strong> ${escapeHtml(data.timed_action_bn)}
-        ${data.follow_up_days ? `<br/><small>ফলো-আপ: ${escapeHtml(data.follow_up_days)} দিন পর আবার জিজ্ঞাসা করা হবে।</small>` : ""}
-        <div>
-          <button type="button" class="secondary-btn" onclick="replayLastAdvice()">🔊 আবার শুনুন</button>
-          <button type="button" class="secondary-btn" onclick="openFollowUpDemo()">📜 ইতিহাস ও ফলো-আপ দেখুন</button>
-        </div>
-      `;
-      speakBengali(data.advice_bn);
+      const data = await apiReportProblem({ farmer_id: FARMER_ID, field_id: fieldId, message_bn: messageBn });
+      lastAdviceState = data;
+      renderLocalizedAdvice(data);
+      speakText(lastAdviceText);
     }
 
     async function loadWeather(preloaded = null) {
@@ -1170,9 +1951,9 @@
       document.getElementById("weather-output").innerHTML = `
         <div class="${cls}" style="margin-top:0;">
           <strong>${escapeHtml(w.district)}</strong><br/>
-          ${escapeHtml(w.summary_bn)}<br/>
-          <small>তাপমাত্রা: ${escapeHtml(w.temperature_c)}°C | বৃষ্টির সম্ভাবনা: ${escapeHtml(w.rain_chance_pct)}%</small><br/>
-          <a href="${escapeHtml(w.official_guidance_url)}" target="_blank" rel="noopener">${escapeHtml(w.official_guidance_label_bn)}</a>
+          ${escapeHtml(buildWeatherText(w))}<br/>
+          <small>${escapeHtml(t("tempLabel"))}: ${escapeHtml(w.temperature_c)}°C | ${escapeHtml(t("rainLabel"))}: ${escapeHtml(w.rain_chance_pct)}%</small><br/>
+          <a href="${escapeHtml(w.official_guidance_url)}" target="_blank" rel="noopener">${escapeHtml(w.unsafe_weather ? t("imdWarn") : t("imdNorm"))}</a>
         </div>
       `;
     }
@@ -1183,7 +1964,7 @@
       const cropDamage = document.getElementById("cyclone-damage").value;
       const notesBn = document.getElementById("cyclone-notes").value.trim() || null;
 
-      const data = await apiCycloneReport({
+      await apiCycloneReport({
         farmer_id: FARMER_ID,
         field_id: fieldId,
         standing_water: standingWater,
@@ -1191,13 +1972,13 @@
         notes_bn: notesBn
       });
       document.getElementById("cyclone-notes").value = "";
-      showToast(data.message_bn);
+      showToast(t("toastCycSaved"));
     }
 
-    function outcomeLabelBn(outcome) {
-      if (outcome === "decreased") return "কমেছে";
-      if (outcome === "increased") return "বেড়েছে";
-      return "একই আছে";
+    function outcomeLabel(outcome) {
+      if (outcome === "decreased") return t("btnDec").replace(/^[^\w\u0900-\u0DFF]+\s*/, "");
+      if (outcome === "increased") return t("btnInc").replace(/^[^\w\u0900-\u0DFF]+\s*/, "");
+      return t("btnSame").replace(/^[^\w\u0900-\u0DFF]+\s*/, "");
     }
 
     async function loadBriefing() {
@@ -1205,22 +1986,24 @@
       const b = data.briefing;
 
       document.getElementById("briefing-stats").innerHTML = `
-        <div class="stat-card"><strong>${escapeHtml(b.fields.length)}</strong>জমি</div>
-        <div class="stat-card"><strong>${escapeHtml(b.recent_reports.length)}</strong>সমস্যা রিপোর্ট</div>
-        <div class="stat-card"><strong>${escapeHtml(b.recent_follow_ups.length)}</strong>ফলো-আপ</div>
+        <div class="stat-card"><strong>${escapeHtml(b.fields.length)}</strong>${escapeHtml(t("statFields"))}</div>
+        <div class="stat-card"><strong>${escapeHtml(b.recent_reports.length)}</strong>${escapeHtml(t("statReports"))}</div>
+        <div class="stat-card"><strong>${escapeHtml(b.recent_follow_ups.length)}</strong>${escapeHtml(t("statFollowUps"))}</div>
       `;
 
       const fBox = document.getElementById("followup-box");
       const pending = b.pending_follow_up;
       if (pending) {
+        const isLeaf = classifyProblem(pending.payload.message_bn) === "leaf";
+        const question = isLeaf ? t("fuLeafQ") : t("fuGenQ");
         fBox.classList.remove("hidden");
         fBox.innerHTML = `
-          <strong>ফলো-আপ প্রশ্ন (Geniffy মেমোরি থেকে):</strong><br/>
-          ${escapeHtml(data.follow_up_question_bn)}<br/>
-          <small>আগের রিপোর্ট: "${escapeHtml(pending.payload.message_bn)}"</small><br/>
-          <button type="button" class="secondary-btn" data-outcome="decreased">✅ কমেছে</button>
-          <button type="button" class="secondary-btn" data-outcome="increased">⚠️ বেড়েছে</button>
-          <button type="button" class="secondary-btn" data-outcome="same">➖ একই আছে</button>
+          <strong>${escapeHtml(t("fuBoxTitle"))}</strong><br/>
+          ${escapeHtml(question)}<br/>
+          <small>${escapeHtml(t("prevReportLabel"))}: "${escapeHtml(pending.payload.message_bn)}"</small><br/>
+          <button type="button" class="secondary-btn" data-outcome="decreased">${escapeHtml(t("btnDec"))}</button>
+          <button type="button" class="secondary-btn" data-outcome="increased">${escapeHtml(t("btnInc"))}</button>
+          <button type="button" class="secondary-btn" data-outcome="same">${escapeHtml(t("btnSame"))}</button>
         `;
         fBox.querySelectorAll("button[data-outcome]").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -1235,7 +2018,7 @@
       (b.recent_reports || []).slice().reverse().forEach(r => {
         items.push(`
           <div class="memory-item">
-            <span class="tag">সমস্যা</span>
+            <span class="tag">${escapeHtml(t("tagReport"))}</span>
             <strong>${escapeHtml(r.payload.message_bn)}</strong><br/>
             <small class="muted">${escapeHtml(formatTime(r.created_at))}</small>
           </div>
@@ -1244,8 +2027,8 @@
       (b.recent_follow_ups || []).slice().reverse().forEach(f => {
         items.push(`
           <div class="memory-item">
-            <span class="tag">ফলো-আপ</span>
-            ফলাফল: <strong>${escapeHtml(outcomeLabelBn(f.payload.outcome))}</strong><br/>
+            <span class="tag">${escapeHtml(t("tagFollowUp"))}</span>
+            ${escapeHtml(t("outcomeLbl"))}: <strong>${escapeHtml(outcomeLabel(f.payload.outcome))}</strong><br/>
             <small class="muted">${escapeHtml(formatTime(f.created_at))}</small>
           </div>
         `);
@@ -1253,9 +2036,9 @@
       (b.cyclone_notes || []).slice().reverse().forEach(c => {
         items.push(`
           <div class="memory-item">
-            <span class="tag warn">ঝড়-পরবর্তী</span>
-            জল জমেছে: ${c.payload.standing_water ? "হ্যাঁ" : "না"} | ক্ষতি: ${escapeHtml(c.payload.crop_damage)}<br/>
-            ${c.payload.notes_bn ? `নোট: ${escapeHtml(c.payload.notes_bn)}<br/>` : ""}
+            <span class="tag warn">${escapeHtml(t("tagCyclone"))}</span>
+            ${escapeHtml(t("standingWaterLbl"))}: ${c.payload.standing_water ? escapeHtml(t("waterYes")) : escapeHtml(t("waterNo"))} | ${escapeHtml(t("damageLbl"))}: ${escapeHtml(c.payload.crop_damage)}<br/>
+            ${c.payload.notes_bn ? `${escapeHtml(c.payload.notes_bn)}<br/>` : ""}
             <small class="muted">${escapeHtml(formatTime(c.created_at))}</small>
           </div>
         `);
@@ -1263,32 +2046,22 @@
 
       document.getElementById("history-output").innerHTML = items.length
         ? items.join("")
-        : `<p class="muted">কোনো পুরোনো রিপোর্ট নেই। 'কথা বলুন' বাটনে গিয়ে একটি সমস্যা জানান।</p>`;
+        : `<p class="muted">${escapeHtml(t("noReports"))}</p>`;
     }
 
     async function sendFollowUp(fieldId, reportId, outcome) {
-      const data = await apiFollowUp({
-        farmer_id: FARMER_ID,
-        field_id: fieldId,
-        report_id: reportId,
-        outcome
-      });
-      lastAdviceText = data.advice_bn;
-      const box = document.getElementById("followup-advice");
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <strong>পরবর্তী পরামর্শ:</strong><br/>${escapeHtml(data.advice_bn)}<br/>
-        <strong>পদক্ষেপ:</strong> ${escapeHtml(data.timed_action_bn)}
-      `;
-      speakBengali(data.advice_bn);
+      await apiFollowUp({ farmer_id: FARMER_ID, field_id: fieldId, report_id: reportId, outcome });
+      lastFollowUpState = outcome;
+      renderLocalizedFollowUpAdvice(outcome);
+      speakText(lastAdviceText);
       await loadBriefing();
     }
 
     function memoryKindLabel(kind) {
-      if (kind === "field") return "জমি";
-      if (kind === "problem_report") return "সমস্যা রিপোর্ট";
-      if (kind === "follow_up") return "ফলো-আপ";
-      if (kind === "cyclone_report") return "ঝড়-পরবর্তী তথ্য";
+      if (kind === "field") return t("tagField");
+      if (kind === "problem_report") return t("tagReport");
+      if (kind === "follow_up") return t("tagFollowUp");
+      if (kind === "cyclone_report") return t("tagCyclone");
       return kind;
     }
 
@@ -1296,14 +2069,14 @@
       const data = await apiGetMemory();
       const list = document.getElementById("memory-list");
       if (!data.memories || !data.memories.length) {
-        list.innerHTML = `<p class="muted">কোনো সংরক্ষিত তথ্য নেই।</p>`;
+        list.innerHTML = `<p class="muted">${escapeHtml(t("noMemory"))}</p>`;
         return;
       }
       list.innerHTML = data.memories.slice().reverse().map(m => `
         <div class="memory-item">
           <span class="tag">${escapeHtml(memoryKindLabel(m.kind))}</span>
           <small class="muted">${escapeHtml(formatTime(m.created_at))}</small><br/>
-          <button type="button" class="secondary-btn" data-mem-id="${escapeHtml(m.memory_id)}">এই তথ্য মুছুন</button>
+          <button type="button" class="secondary-btn" data-mem-id="${escapeHtml(m.memory_id)}">${escapeHtml(t("btnDeleteOne"))}</button>
         </div>
       `).join("");
       list.querySelectorAll("button[data-mem-id]").forEach(btn => {
@@ -1315,22 +2088,25 @@
       await apiDeleteMemory(id);
       await loadMemory();
       await loadFields();
-      showToast("নির্বাচিত তথ্য মুছে ফেলা হয়েছে।");
+      showToast(t("toastMemDeleted"));
     }
 
     async function deleteAllMemory() {
-      if (!confirm("আপনি কি নিশ্চিত যে সব তথ্য মুছে ফেলতে চান?")) return;
+      if (!confirm(t("confirmDeleteAll"))) return;
       await apiDeleteMemory(null);
+      lastAdviceState = null;
+      lastFollowUpState = null;
+      document.getElementById("advice-output").classList.add("hidden");
       document.getElementById("followup-advice").classList.add("hidden");
       await loadMemory();
       await loadFields();
-      showToast("সব সংরক্ষিত তথ্য মুছে ফেলা হয়েছে।");
+      showToast(t("toastAllDeleted"));
     }
 
     (async function init() {
+      populateLanguageSelector();
       await detectBackendMode();
-      await loadFields();
-      await refreshCycloneBanner();
+      applyLanguage();
     })();
   </script>
 </body>
