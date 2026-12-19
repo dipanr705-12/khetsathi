@@ -3,6 +3,7 @@
 **A Bengali-speaking personal farm assistant** — built for **Studio1 Buildathon (PS-04 · Agriculture)**.
 
 🌐 **Live Web App:** [https://dipanr705-12.github.io/khetsathi/](https://dipanr705-12.github.io/khetsathi/)
+📄 **Complete Project PDF:** [KhetSathi_Project_Documentation.pdf](KhetSathi_Project_Documentation.pdf) (21 pages — architecture, 12 languages, 36 states/UTs India map, API reference, and source code)
 
 KhetSathi helps farmers track their fields and receive **one clear, timed next step** in Bengali. It remembers crop history, previous problems, and cyclone damage in a dedicated, consent-based Geniffy memory space per farmer so every follow-up uses the farmer's own records.
 
