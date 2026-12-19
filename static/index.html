@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhetSathi · ক্ষেতসাথী</title>
+  <style>
+    :root {
+      --green-dark: #1b5e20;
+      --green-mid: #2e7d32;
+      --green-light: #e8f5e9;
+      --bg: #f6faf6;
+      --card: #ffffff;
+      --text: #1c281c;
+      --muted: #556655;
+      --warn-bg: #fff3e0;
+      --warn-border: #ef6c00;
+      --danger: #c62828;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 16px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 1.6rem; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.9; }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .demo-bar {
+      background: var(--green-light);
+      border: 1px solid #c8e6c9;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+    .demo-bar button {
+      background: var(--green-mid);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .grid-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .big-btn {
+      background: var(--card);
+      border: 2px solid var(--green-mid);
+      border-radius: var(--radius);
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: transform 0.1s, background 0.15s;
+    }
+    .big-btn:active { transform: scale(0.98); }
+    .big-btn.active { background: var(--green-mid); color: #fff; }
+    .big-btn small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.78rem;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    .panel h2 { margin-top: 0; font-size: 1.15rem; color: var(--green-dark); }
+    label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cfd8cf;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .primary-btn {
+      background: var(--green-mid);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .secondary-btn {
+      background: #e0e7e0;
+      color: var(--text);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .danger-btn {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .advice-box {
+      background: var(--green-light);
+      border-left: 5px solid var(--green-dark);
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+    .warn-box {
+      background: var(--warn-bg);
+      border-left: 5px solid var(--warn-border);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .memory-item {
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+      font-size: 0.9rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ক্ষেতসাথী · KhetSathi</h1>
+    <p>বাংলায় কথা বলা আপনার ব্যক্তিগত কৃষি সহায়ক</p>
+  </header>
+
+  <div class="container">
+    <div class="demo-bar">
+      <span><strong>ডেমো (Ratan):</strong></span>
+      <div>
+        <button onclick="seedRatan()">১. রতনের জমি সেট করুন</button>
+        <button onclick="toggleCyclone()">ঘূর্ণিঝড় সতর্কতা টগল</button>
+      </div>
+    </div>
+
+    <div class="grid-buttons">
+      <button class="big-btn active" onclick="showTab('speak', this)">
+        🎤 কথা বলুন
+        <small>Speak in Bengali</small>
+      </button>
+      <button class="big-btn" onclick="showTab('fields', this)">
+        🌾 আমার জমি
+        <small>View fields</small>
+      </button>
+      <button class="big-btn" onclick="showTab('problem', this)">
+        🍃 ফসলের সমস্যা
+        <small>Report a crop problem</small>
+      </button>
+      <button class="big-btn" onclick="showTab('weather', this)">
+        🌦️ আবহাওয়া
+        <small>Check weather warnings</small>
+      </button>
+      <button class="big-btn" onclick="showTab('history', this)">
+        📜 জমির ইতিহাস
+        <small>View field history</small>
+      </button>
+      <button class="big-btn" onclick="showTab('memory', this)">
+        🔒 আমার তথ্য
+        <small>Manage or delete memory</small>
+      </button>
+    </div>
+
+    <!-- Speak / Problem Panel -->
+    <div id="tab-speak" class="panel">
+      <h2>বাংলায় বলুন বা লিখুন</h2>
+      <label for="problem-field">জমি নির্বাচন করুন</label>
+      <select id="problem-field"></select>
+
+      <label for="problem-text">আপনার সমস্যা</label>
+      <textarea id="problem-text" rows="3" placeholder="যেমন: আমার ধানের পাতায় বাদামি দাগ দেখা যাচ্ছে। কী করব?"></textarea>
+
+      <button class="secondary-btn" onclick="startVoiceInput()">🎤 মাইক্রোফোনে বলুন (বাংলা)</button>
+      <button class="primary-btn" onclick="submitProblem()">পরামর্শ নিন</button>
+
+      <div id="advice-output" class="advice-box hidden"></div>
+    </div>
+
+    <!-- Fields Panel -->
+    <div id="tab-fields" class="panel hidden">
+      <h2>আমার জমি</h2>
+      <div id="fields-list"></div>
+      <hr />
+      <h3>নতুন জমি যোগ করুন</h3>
+      <label>জমির নাম</label>
+      <input id="new-field-name" placeholder="যেমন: উত্তর পাড়ার ধান জমি" />
+      <label>ফসল</label>
+      <input id="new-crop" value="ধান (Paddy)" />
+      <label>বপনের তারিখ</label>
+      <input id="new-sowing" type="date" value="2026-07-10" />
+      <label>মাটির ধরন</label>
+      <input id="new-soil" value="দোআঁশ মাটি" />
+      <label>আগের কোনো ক্ষতি (যদি থাকে)</label>
+      <input id="new-damage" placeholder="যেমন: গত বছর ঘূর্ণিঝড়ে জল জমেছিল" />
+      <button class="primary-btn" onclick="addField()">সম্মতিসহ জমি সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- Weather Panel -->
+    <div id="tab-weather" class="panel hidden">
+      <h2>আবহাওয়া ও ঘূর্ণিঝড় সতর্কতা</h2>
+      <div id="weather-output">লোড হচ্ছে...</div>
+      <hr />
+      <h3>ঝড়-পরবর্তী তথ্য জানান</h3>
+      <label>জমিতে জল জমে আছে?</label>
+      <select id="cyclone-water">
+        <option value="false">না</option>
+        <option value="true">হ্যাঁ, জল জমে আছে</option>
+      </select>
+      <label>ফসলের ক্ষতির অবস্থা</label>
+      <select id="cyclone-damage">
+        <option value="none">কোনো ক্ষতি হয়নি</option>
+        <option value="partial">আংশিক ক্ষতি</option>
+        <option value="severe">বেশি ক্ষতি</option>
+      </select>
+      <button class="primary-btn" onclick="submitCycloneReport()">ঝড়-পরবর্তী তথ্য সংরক্ষণ করুন</button>
+    </div>
+
+    <!-- History & Follow-up Panel -->
+    <div id="tab-history" class="panel hidden">
+      <h2>জমির ইতিহাস ও ফলো-আপ</h2>
+      <div id="followup-box" class="warn-box hidden"></div>
+      <div id="history-output"></div>
+    </div>
+
+    <!-- Memory Management Panel -->
+    <div id="tab-memory" class="panel hidden">
+      <h2>আমার তথ্য (Geniffy Memory)</h2>
+      <p>আপনার সম্মতিতে সংরক্ষিত সব তথ্য এখানে দেখতে বা মুছে ফেলতে পারেন।</p>
+      <div id="memory-list"></div>
+      <button class="danger-btn" onclick="deleteAllMemory()">সব তথ্য মুছে ফেলুন</button>
+    </div>
+  </div>
+
+  <script>
+    const FARMER_ID = "ratan";
+    let cycloneDemoActive = false;
+
+    function showTab(tab, btn) {
+      document.querySelectorAll(".big-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const target = tab === "problem" ? "speak" : tab;
+      ["speak", "fields", "weather", "history", "memory"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+      });
+
+      if (target === "fields" || target === "speak") loadFields();
+      if (target === "weather") loadWeather();
+      if (target === "history") loadBriefing();
+      if (target === "memory") loadMemory();
+    }
+
+    function speakBengali(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "bn-IN";
+      window.speechSynthesis.speak(utter);
+    }
+
+    function startVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("এই ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়। অনুগ্রহ করে নিচে লিখে দিন।");
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = "bn-IN";
+      rec.onresult = (e) => {
+        document.getElementById("problem-text").value = e.results[0][0].transcript;
+      };
+      rec.start();
+    }
+
+    async function seedRatan() {
+      await fetch("/api/demo/seed-ratan", { method: "POST" });
+      await loadFields();
+      alert("রতনের প্রোফাইল ও ধানের জমি সেট করা হয়েছে!");
+    }
+
+    async function toggleCyclone() {
+      cycloneDemoActive = !cycloneDemoActive;
+      await fetch(`/api/demo/cyclone?active=${cycloneDemoActive}`, { method: "POST" });
+      loadWeather();
+      alert(cycloneDemoActive ? "ঘূর্ণিঝড় সতর্কতা চালু হয়েছে।" : "ঘূর্ণিঝড় সতর্কতা বন্ধ হয়েছে।");
+    }
+
+    async function loadFields() {
+      const res = await fetch(`/api/fields/${FARMER_ID}`);
+      const data = await res.json();
+      const sel = document.getElementById("problem-field");
+      const list = document.getElementById("fields-list");
+      sel.innerHTML = "";
+      list.innerHTML = "";
+
+      if (!data.fields.length) {
+        sel.innerHTML = `<option value="field-ratan-paddy">উত্তর পাড়ার ধান জমি (ডিফল্ট)</option>`;
+        list.innerHTML = "<p>এখনও কোনো জমি যোগ করা হয়নি।</p>";
+        return;
+      }
+      data.fields.forEach(f => {
+        sel.innerHTML += `<option value="${f.field_id}">${f.field_name} (${f.crop})</option>`;
+        list.innerHTML += `<div class="memory-item"><strong>${f.field_name}</strong><br/>ফসল: ${f.crop} | মাটি: ${f.soil_type}<br/>আগের ক্ষতি: ${f.earlier_damage || "নেই"}</div>`;
+      });
+    }
+
+    async function addField() {
+      await fetch("/api/consent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ farmer_id: FARMER_ID, farmer_name: "রতন", consent_given: true })
+      });
+      await fetch("/api/fields", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          farmer_id: FARMER_ID,
+          field_name: document.getElementById("new-field-name").value || "নতুন জমি",
+          crop: document.getElementById("new-crop").value,
+          sowing_date: document.getElementById("new-sowing").value,
+          soil_type: document.getElementById("new-soil").value,
+          earlier_damage: document.getElementById("new-damage").value || null,
+          flood_prone: false
+        })
+      });
+      loadFields();
+      alert("জমি সংরক্ষণ করা হয়েছে!");
+    }
+
+    async function submitProblem() {
+      const field_id = document.getElementById("problem-field").value;
+      const message_bn = document.getElementById("problem-text").value.trim();
+      if (!message_bn) return alert("অনুগ্রহ করে সমস্যাটি লিখুন বা বলুন।");
+
+      const res = await fetch("/api/report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ farmer_id: FARMER_ID, field_id, message_bn })
+      });
+      const data = await res.json();
+      const box = document.getElementById("advice-output");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <strong>পরামর্শ:</strong><br/>${data.advice_bn}<br/><br/>
+        <strong>পরবর্তী পদক্ষেপ:</strong> ${data.timed_action_bn}
+        <br/><button class="secondary-btn" onclick="speakBengali('${data.advice_bn.replace(/'/g, "")}')">🔊 শুনুন</button>
+      `;
+      speakBengali(data.advice_bn);
+    }
+
+    async function loadWeather() {
+      const res = await fetch(`/api/weather/${FARMER_ID}`);
+      const w = await res.json();
+      const cls = w.unsafe_weather ? "warn-box" : "advice-box";
+      document.getElementById("weather-output").innerHTML = `
+        <div class="${cls}">
+          <strong>${w.district}</strong><br/>
+          ${w.summary_bn}<br/>
+          তাপমাত্রা: ${w.temperature_c}°C | বৃষ্টির সম্ভাবনা: ${w.rain_chance_pct}%<br/>
+          <a href="${w.official_guidance_url}" target="_blank" rel="noopener">${w.official_guidance_label_bn}</a>
+        </div>
+      `;
+    }
+
+    async function submitCycloneReport() {
+      const field_id = document.getElementById("problem-field").value || "field-ratan-paddy";
+      const standing_water = document.getElementById("cyclone-water").value === "true";
+      const crop_damage = document.getElementById("cyclone-damage").value;
+      const res = await fetch("/api/cyclone-report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ farmer_id: FARMER_ID, field_id, standing_water, crop_damage })
+      });
+      const data = await res.json();
+      alert(data.message_bn);
+    }
+
+    async function loadBriefing() {
+      const res = await fetch(`/api/briefing/${FARMER_ID}`);
+      const data = await res.json();
+      const fBox = document.getElementById("followup-box");
+      const pending = data.briefing.pending_follow_up;
+
+      if (pending) {
+        fBox.classList.remove("hidden");
+        fBox.innerHTML = `
+          <strong>ফলো-আপ প্রশ্ন:</strong><br/>
+          ${data.follow_up_question_bn}<br/>
+          <button class="secondary-btn" onclick="sendFollowUp('${pending.payload.field_id}', '${pending.payload.report_id}', 'decreased')">কমেছে</button>
+          <button class="secondary-btn" onclick="sendFollowUp('${pending.payload.field_id}', '${pending.payload.report_id}', 'increased')">বেড়েছে</button>
+          <button class="secondary-btn" onclick="sendFollowUp('${pending.payload.field_id}', '${pending.payload.report_id}', 'same')">একই আছে</button>
+        `;
+      } else {
+        fBox.classList.add("hidden");
+      }
+
+      const reports = data.briefing.recent_reports || [];
+      document.getElementById("history-output").innerHTML = reports.length
+        ? reports.map(r => `<div class="memory-item"><strong>সমস্যা:</strong> ${r.payload.message_bn}<br/><small>${r.created_at}</small></div>`).join("")
+        : "<p>কোনো পুরোনো রিপোর্ট নেই।</p>";
+    }
+
+    async function sendFollowUp(field_id, report_id, outcome) {
+      const res = await fetch("/api/follow-up", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ farmer_id: FARMER_ID, field_id, report_id, outcome })
+      });
+      const data = await res.json();
+      alert(data.advice_bn);
+      speakBengali(data.advice_bn);
+      loadBriefing();
+    }
+
+    async function loadMemory() {
+      const res = await fetch(`/api/memory/${FARMER_ID}`);
+      const data = await res.json();
+      const list = document.getElementById("memory-list");
+      if (!data.memories.length) {
+        list.innerHTML = "<p>কোনো সংরক্ষিত তথ্য নেই।</p>";
+        return;
+      }
+      list.innerHTML = data.memories.map(m => `
+        <div class="memory-item">
+          <strong>${m.kind}</strong> (${m.created_at})
+          <button class="secondary-btn" onclick="deleteOneMemory('${m.memory_id}')">মুছুন</button>
+        </div>
+      `).join("");
+    }
+
+    async function deleteOneMemory(id) {
+      await fetch(`/api/memory/${FARMER_ID}?memory_id=${id}`, { method: "DELETE" });
+      loadMemory();
+    }
+
+    async function deleteAllMemory() {
+      if (!confirm("আপনি কি নিশ্চিত যে সব তথ্য মুছে ফেলতে চান?")) return;
+      await fetch(`/api/memory/${FARMER_ID}`, { method: "DELETE" });
+      loadMemory();
+      loadFields();
+    }
+
+    loadFields();
+  </script>
+</body>
+</html>
