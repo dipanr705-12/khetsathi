@@ -211,6 +211,10 @@ def seed_ratan_demo() -> dict:
             "soil_type": "দোআঁশ মাটি (Loamy)",
             "earlier_damage": "গত বছর ঘূর্ণিঝড়ে আংশিক জল জমেছিল",
             "flood_prone": True,
+            "state_name": "West Bengal",
+            "location_label": "South 24 Parganas, West Bengal",
+            "latitude": 22.1352,
+            "longitude": 88.4016,
             "created_at": datetime.now(timezone.utc).isoformat(),
         },
     )

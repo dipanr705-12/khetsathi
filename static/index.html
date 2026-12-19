@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     :root {
       --green-dark: #14532d;
@@ -336,6 +338,63 @@
       margin-right: 6px;
     }
     .tag.warn { background: #ffedd5; color: #9a3412; }
+    .map-card {
+      background: var(--green-light);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 10px;
+      align-items: center;
+    }
+    .map-toolbar select {
+      flex: 1 1 180px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+    .map-toolbar button {
+      background: #fff;
+      color: var(--green-dark);
+      border: 1px solid var(--green-mid);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .map-toolbar button:hover {
+      background: var(--green-mid);
+      color: #fff;
+    }
+    #india-map {
+      width: 100%;
+      height: 360px;
+      border-radius: 10px;
+      border: 2px solid var(--green-border);
+      background: #e9f2ec;
+      z-index: 1;
+    }
+    .map-selected-bar {
+      margin-top: 8px;
+      background: #fff;
+      border: 1px solid var(--green-border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      color: var(--green-dark);
+    }
+    .map-fallback {
+      padding: 20px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
     footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 12px; }
     footer a { color: var(--green-dark); }
     .hidden { display: none; }
@@ -364,6 +423,7 @@
       <div class="demo-actions">
         <button id="btn-seed" onclick="seedRatan()"></button>
         <button id="btn-followup-demo" class="alt-btn" onclick="openFollowUpDemo()"></button>
+        <button id="btn-map-quick" class="alt-btn" onclick="openIndiaMap()"></button>
         <button id="btn-cyclone" onclick="toggleCyclone()"></button>
       </div>
     </div>
@@ -420,6 +480,17 @@
       <h2 id="fields-heading"></h2>
       <div id="fields-list"></div>
       <hr />
+      <div class="map-card" id="india-map-section">
+        <h3 id="map-heading" style="margin:0 0 4px;"></h3>
+        <p id="map-hint" class="muted" style="margin:0 0 6px;"></p>
+        <div class="map-toolbar">
+          <select id="map-state-select" aria-label="Select Indian State or UT"></select>
+          <button type="button" id="btn-my-loc" onclick="useMyLocation()"></button>
+          <button type="button" id="btn-reset-india" onclick="resetIndiaView()"></button>
+        </div>
+        <div id="india-map"></div>
+        <div id="map-selected-bar" class="map-selected-bar"></div>
+      </div>
       <h3 id="add-field-heading"></h3>
       <label id="lbl-field-name" for="new-field-name"></label>
       <input id="new-field-name" />
@@ -485,7 +556,7 @@
     </div>
 
     <footer>
-      Studio1 Buildathon · PS-04 · Agriculture · 12 Languages ·
+      Studio1 Buildathon · PS-04 · Agriculture · 12 Languages · Whole India Map ·
       <a href="https://github.com/dipanr705-12/khetsathi" target="_blank" rel="noopener">GitHub Source</a>
     </footer>
   </div>
@@ -1447,6 +1518,10 @@
           soil_type: "দোআঁশ মাটি (Loamy)",
           earlier_damage: "গত বছর ঘূর্ণিঝড়ে আংশিক জল জমেছিল",
           flood_prone: true,
+          state_name: "West Bengal",
+          location_label: "South 24 Parganas, West Bengal",
+          latitude: 22.1352,
+          longitude: 88.4016,
           created_at: new Date().toISOString()
         });
         return { status: "seeded", farmer_id: FARMER_ID, field_id: fieldId };
@@ -1612,6 +1687,437 @@
       return localEngine.deleteMemory(FARMER_ID, memoryId);
     }
 
+    /* ---------- Whole India Map for Plot Selection ---------- */
+    const INDIA_CENTER = [22.5937, 78.9629];
+    const INDIA_BOUNDS = [[5.5, 65.5], [38.5, 99.0]];
+    const INDIA_STATES = [
+      { name: "Andhra Pradesh", lat: 15.9129, lng: 79.7400, zoom: 7 },
+      { name: "Arunachal Pradesh", lat: 28.2180, lng: 94.7278, zoom: 7 },
+      { name: "Assam", lat: 26.2006, lng: 92.9376, zoom: 7 },
+      { name: "Bihar", lat: 25.0961, lng: 85.3131, zoom: 7 },
+      { name: "Chhattisgarh", lat: 21.2787, lng: 81.8661, zoom: 7 },
+      { name: "Goa", lat: 15.2993, lng: 74.1240, zoom: 9 },
+      { name: "Gujarat", lat: 22.2587, lng: 71.1924, zoom: 7 },
+      { name: "Haryana", lat: 29.0588, lng: 76.0856, zoom: 8 },
+      { name: "Himachal Pradesh", lat: 31.1048, lng: 77.1734, zoom: 8 },
+      { name: "Jharkhand", lat: 23.6102, lng: 85.2799, zoom: 7 },
+      { name: "Karnataka", lat: 15.3173, lng: 75.7139, zoom: 7 },
+      { name: "Kerala", lat: 10.8505, lng: 76.2711, zoom: 8 },
+      { name: "Madhya Pradesh", lat: 22.9734, lng: 78.6569, zoom: 7 },
+      { name: "Maharashtra", lat: 19.7515, lng: 75.7139, zoom: 7 },
+      { name: "Manipur", lat: 24.6637, lng: 93.9063, zoom: 8 },
+      { name: "Meghalaya", lat: 25.4670, lng: 91.3662, zoom: 8 },
+      { name: "Mizoram", lat: 23.1645, lng: 92.9376, zoom: 8 },
+      { name: "Nagaland", lat: 26.1584, lng: 94.5624, zoom: 8 },
+      { name: "Odisha", lat: 20.9517, lng: 85.0985, zoom: 7 },
+      { name: "Punjab", lat: 31.1471, lng: 75.3412, zoom: 8 },
+      { name: "Rajasthan", lat: 27.0238, lng: 74.2179, zoom: 7 },
+      { name: "Sikkim", lat: 27.5330, lng: 88.5122, zoom: 9 },
+      { name: "Tamil Nadu", lat: 11.1271, lng: 78.6569, zoom: 7 },
+      { name: "Telangana", lat: 18.1124, lng: 79.0193, zoom: 7 },
+      { name: "Tripura", lat: 23.9408, lng: 91.9882, zoom: 8 },
+      { name: "Uttar Pradesh", lat: 26.8467, lng: 80.9462, zoom: 7 },
+      { name: "Uttarakhand", lat: 30.0668, lng: 79.0193, zoom: 8 },
+      { name: "West Bengal", lat: 22.9868, lng: 87.8550, zoom: 7 },
+      { name: "Andaman & Nicobar Islands", lat: 11.7401, lng: 92.6586, zoom: 7 },
+      { name: "Chandigarh", lat: 30.7333, lng: 76.7794, zoom: 11 },
+      { name: "Dadra & Nagar Haveli and Daman & Diu", lat: 20.3974, lng: 72.8328, zoom: 9 },
+      { name: "Delhi (NCT)", lat: 28.7041, lng: 77.1025, zoom: 10 },
+      { name: "Jammu & Kashmir", lat: 33.7782, lng: 76.5762, zoom: 7 },
+      { name: "Ladakh", lat: 34.1526, lng: 77.5770, zoom: 7 },
+      { name: "Lakshadweep", lat: 10.5667, lng: 72.6417, zoom: 8 },
+      { name: "Puducherry", lat: 11.9416, lng: 79.8083, zoom: 10 }
+    ];
+
+    const MAP_I18N = {
+      bn: {
+        quickBtn: "🗺️ ভারতের মানচিত্র",
+        heading: "🗺️ ভারতের মানচিত্র থেকে জমি নির্বাচন করুন",
+        hint: "পুরো ভারতের যেকোনো রাজ্য বেছে নিন বা মানচিত্রে ট্যাপ করে আপনার জমির স্থান (পিন) বসান।",
+        allIndia: "🇮🇳 পুরো ভারত (সব রাজ্য/UT)",
+        myLoc: "📍 আমার অবস্থান",
+        reset: "🇮🇳 পুরো ভারত",
+        none: "এখনও কোনো স্থান নির্বাচন করা হয়নি — মানচিত্রে ট্যাপ করুন।",
+        selected: "নির্বাচিত জমি",
+        showOnMap: "📍 মানচিত্রে দেখুন",
+        locLabel: "অবস্থান",
+        locUnsupported: "এই ব্রাউজারে GPS অবস্থান সমর্থিত নয়।",
+        locDenied: "অবস্থান পাওয়া যায়নি। মানচিত্রে ট্যাপ করে পিন বসান।",
+        locFound: "আপনার বর্তমান অবস্থান মানচিত্রে চিহ্নিত করা হয়েছে!",
+        fallback: "মানচিত্র লোড করা যায়নি। উপরের তালিকা থেকে রাজ্য বেছে নিন।"
+      },
+      en: {
+        quickBtn: "🗺️ India Map",
+        heading: "🗺️ Select Your Plot on the Whole India Map",
+        hint: "Choose any state/UT or tap anywhere on the map to pin your field plot (drag pin to fine-tune).",
+        allIndia: "🇮🇳 Whole India (All States & UTs)",
+        myLoc: "📍 Use My Location",
+        reset: "🇮🇳 Reset India",
+        none: "No plot pinned yet — tap anywhere on the map to select.",
+        selected: "Selected plot",
+        showOnMap: "📍 Show on map",
+        locLabel: "Location",
+        locUnsupported: "GPS location is not supported in this browser.",
+        locDenied: "Could not get location. Tap directly on the map to drop a pin.",
+        locFound: "Your current location is pinned on the map!",
+        fallback: "Map tiles could not load. Please select a state from the dropdown."
+      },
+      hi: {
+        quickBtn: "🗺️ भारत का नक्शा",
+        heading: "🗺️ पूरे भारत के नक्शे पर अपना खेत चुनें",
+        hint: "कोई भी राज्य/केंद्र शासित प्रदेश चुनें या नक्शे पर टैप करके खेत की पिन लगाएं।",
+        allIndia: "🇮🇳 पूरा भारत (सभी राज्य/UT)",
+        myLoc: "📍 मेरी लोकेशन",
+        reset: "🇮🇳 पूरा भारत",
+        none: "अभी कोई जगह नहीं चुनी गई — नक्शे पर टैप करें।",
+        selected: "चुना हुआ खेत",
+        showOnMap: "📍 नक्शे पर देखें",
+        locLabel: "स्थान",
+        locUnsupported: "इस ब्राउज़र में GPS लोकेशन समर्थित नहीं है।",
+        locDenied: "लोकेशन नहीं मिली। नक्शे पर टैप करके पिन लगाएं।",
+        locFound: "आपकी लोकेशन नक्शे पर पिन हो गई!",
+        fallback: "नक्शा लोड नहीं हो सका। ऊपर से राज्य चुनें।"
+      },
+      as: {
+        quickBtn: "🗺️ ভাৰতৰ মানচিত্ৰ",
+        heading: "🗺️ সমগ্ৰ ভাৰতৰ মানচিত্ৰত পথাৰ বাছনি কৰক",
+        hint: "যিকোনো ৰাজ্য বাছক বা মানচিত্ৰত টেপ কৰি আপোনাৰ পথাৰ চিহ্নিত কৰক।",
+        allIndia: "🇮🇳 সমগ্ৰ ভাৰত (সকলো ৰাজ্য/UT)",
+        myLoc: "📍 মোৰ অৱস্থান",
+        reset: "🇮🇳 সমগ্ৰ ভাৰত",
+        none: "এতিয়ালৈকে কোনো ঠাই বাছনি কৰা হোৱা নাই।",
+        selected: "বাছনি কৰা পথাৰ",
+        showOnMap: "📍 মানচিত্ৰত চাওক",
+        locLabel: "অৱস্থান",
+        locUnsupported: "এই ব্ৰাউজাৰত GPS সমৰ্থিত নহয়।",
+        locDenied: "অৱস্থান পোৱা নগ'ল। মানচিত্ৰত টেপ কৰক।",
+        locFound: "আপোনাৰ অৱস্থান চিহ্নিত কৰা হৈছে!",
+        fallback: "মানচিত্ৰ লোড হোৱা নাই। তালিকাৰ পৰা ৰাজ্য বাছক।"
+      },
+      or: {
+        quickBtn: "🗺️ ଭାରତ ମାନଚିତ୍ର",
+        heading: "🗺️ ସମ୍ପୂର୍ଣ୍ଣ ଭାରତ ମାନଚିତ୍ରରେ ଜମି ବାଛନ୍ତୁ",
+        hint: "ଯେକୌଣସି ରାଜ୍ୟ ବାଛନ୍ତୁ କିମ୍ବା ମାନଚିତ୍ରରେ ଟ୍ୟାପ୍ କରି ଜମି ପିନ୍ କରନ୍ତୁ।",
+        allIndia: "🇮🇳 ସମ୍ପୂର୍ଣ୍ଣ ଭାରତ (ସବୁ ରାଜ୍ୟ/UT)",
+        myLoc: "📍 ମୋ ଅବସ୍ଥାନ",
+        reset: "🇮🇳 ସମ୍ପୂର୍ଣ୍ଣ ଭାରତ",
+        none: "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସ୍ଥାନ ବଛାଯାଇ ନାହିଁ।",
+        selected: "ବଛାଯାଇଥିବା ଜମି",
+        showOnMap: "📍 ମାନଚିତ୍ରରେ ଦେଖନ୍ତୁ",
+        locLabel: "ଅବସ୍ଥାନ",
+        locUnsupported: "ଏହି ବ୍ରାଉଜରରେ GPS ଉପଲବ୍ଧ ନାହିଁ।",
+        locDenied: "ଅବସ୍ଥାନ ମିଳିଲା ନାହିଁ। ମାନଚିତ୍ରରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।",
+        locFound: "ଆପଣଙ୍କ ଅବସ୍ଥାନ ଚିହ୍ନଟ ହୋଇଛି!",
+        fallback: "ମାନଚିତ୍ର ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।"
+      },
+      ta: {
+        quickBtn: "🗺️ இந்திய வரைபடம்",
+        heading: "🗺️ முழு இந்திய வரைபடத்தில் வயலைத் தேர்வு செய்க",
+        hint: "எந்த மாநிலத்தையும் தேர்வு செய்க அல்லது வரைபடத்தில் தட்டி வயலைப் பின் செய்க.",
+        allIndia: "🇮🇳 முழு இந்தியா (அனைத்து மாநிலங்கள்/UT)",
+        myLoc: "📍 என் இடம்",
+        reset: "🇮🇳 முழு இந்தியா",
+        none: "இடம் தேர்வு செய்யப்படவில்லை — வரைபடத்தில் தட்டவும்.",
+        selected: "தேர்ந்தெடுத்த வயல்",
+        showOnMap: "📍 வரைபடத்தில் பார்",
+        locLabel: "இடம்",
+        locUnsupported: "இந்த உலாவியில் GPS ஆதரிக்கப்படவில்லை.",
+        locDenied: "இடத்தைப் பெற முடியவில்லை. வரைபடத்தில் தட்டவும்.",
+        locFound: "உங்கள் இடம் வரைபடத்தில் குறிக்கப்பட்டது!",
+        fallback: "வரைபடம் ஏற்ற முடியவில்லை."
+      },
+      te: {
+        quickBtn: "🗺️ భారతదేశ మ్యాప్",
+        heading: "🗺️ భారతదేశ మ్యాప్‌లో పొలాన్ని ఎంచుకోండి",
+        hint: "రాష్ట్రాన్ని ఎంచుకోండి లేదా మ్యాప్‌పై నొక్కి పొలాన్ని పిన్ చేయండి.",
+        allIndia: "🇮🇳 మొత్తం భారతదేశం (అన్ని రాష్ట్రాలు/UT)",
+        myLoc: "📍 నా లొకేషన్",
+        reset: "🇮🇳 మొత్తం భారత్",
+        none: "ఇంకా ఏ స్థలమూ ఎంచుకోలేదు — మ్యాప్‌పై ట్యాప్ చేయండి.",
+        selected: "ఎంచుకున్న పొలం",
+        showOnMap: "📍 మ్యాప్‌లో చూడండి",
+        locLabel: "స్థానం",
+        locUnsupported: "ఈ బ్రౌజర్‌లో GPS అందుబాటులో లేదు.",
+        locDenied: "లొకేషన్ దొరకలేదు. మ్యాప్‌పై ట్యాప్ చేయండి.",
+        locFound: "మీ లొకేషన్ మ్యాప్‌లో పిన్ చేయబడింది!",
+        fallback: "మ్యాప్ లోడ్ కాలేదు."
+      },
+      mr: {
+        quickBtn: "🗺️ भारत नकाशा",
+        heading: "🗺️ संपूर्ण भारताच्या नकाशावर शेत निवडा",
+        hint: "कोणतेही राज्य निवडा किंवा नकाशावर टॅप करून शेताचे स्थान पिन करा.",
+        allIndia: "🇮🇳 संपूर्ण भारत (सर्व राज्ये/UT)",
+        myLoc: "📍 माझे स्थान",
+        reset: "🇮🇳 संपूर्ण भारत",
+        none: "अजून स्थान निवडलेले नाही — नकाशावर टॅप करा.",
+        selected: "निवडलेले शेत",
+        showOnMap: "📍 नकाशावर पहा",
+        locLabel: "स्थान",
+        locUnsupported: "या ब्राउझरमध्ये GPS समर्थित नाही.",
+        locDenied: "स्थान मिळाले नाही. नकाशावर टॅप करा.",
+        locFound: "तुमचे स्थान नकाशावर पिन झाले!",
+        fallback: "नकाशा लोड होऊ शकला नाही."
+      },
+      gu: {
+        quickBtn: "🗺️ ભારતનો નકશો",
+        heading: "🗺️ સમગ્ર ભારતના નકશા પર ખેતર પસંદ કરો",
+        hint: "કોઈપણ રાજ્ય પસંદ કરો અથવા નકશા પર ટેપ કરીને ખેતર પિન કરો.",
+        allIndia: "🇮🇳 સમગ્ર ભારત (બધા રાજ્યો/UT)",
+        myLoc: "📍 મારું સ્થાન",
+        reset: "🇮🇳 સમગ્ર ભારત",
+        none: "હજુ સુધી સ્થાન પસંદ કર્યું નથી — નકશા પર ટેપ કરો.",
+        selected: "પસંદ કરેલ ખેતર",
+        showOnMap: "📍 નકશા પર જુઓ",
+        locLabel: "સ્થાન",
+        locUnsupported: "આ બ્રાઉઝરમાં GPS ઉપલબ્ધ નથી.",
+        locDenied: "સ્થાન મળ્યું નથી. નકશા પર ટેપ કરો.",
+        locFound: "તમારું સ્થાન નકશા પર પિન થયું!",
+        fallback: "નકશો લોડ થઈ શક્યો નથી."
+      },
+      kn: {
+        quickBtn: "🗺️ ಭಾರತದ ನಕ್ಷೆ",
+        heading: "🗺️ ಭಾರತದ ನಕ್ಷೆಯಲ್ಲಿ ಜಮೀನು ಆಯ್ಕೆಮಾಡಿ",
+        hint: "ಯಾವುದೇ ರಾಜ್ಯವನ್ನು ಆರಿಸಿ ಅಥವಾ ನಕ್ಷೆಯಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಜಮೀನು ಪಿನ್ ಮಾಡಿ.",
+        allIndia: "🇮🇳 ಸಂಪೂರ್ಣ ಭಾರತ (ಎಲ್ಲಾ ರಾಜ್ಯಗಳು/UT)",
+        myLoc: "📍 ನನ್ನ ಸ್ಥಳ",
+        reset: "🇮🇳 ಸಂಪೂರ್ಣ ಭಾರತ",
+        none: "ಯಾವುದೇ ಸ್ಥಳ ಆಯ್ಕೆಯಾಗಿಲ್ಲ — ನಕ್ಷೆಯಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+        selected: "ಆಯ್ಕೆ ಮಾಡಿದ ಜಮೀನು",
+        showOnMap: "📍 ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ",
+        locLabel: "ಸ್ಥಳ",
+        locUnsupported: "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ GPS ಬೆಂಬಲಿತವಾಗಿಲ್ಲ.",
+        locDenied: "ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ನಕ್ಷೆಯಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+        locFound: "ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ನಕ್ಷೆಯಲ್ಲಿ ಪಿನ್ ಮಾಡಲಾಗಿದೆ!",
+        fallback: "ನಕ್ಷೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ."
+      },
+      ml: {
+        quickBtn: "🗺️ ഇന്ത്യൻ ഭൂപടം",
+        heading: "🗺️ ഇന്ത്യൻ ഭൂപടത്തിൽ പാടം തിരഞ്ഞെടുക്കുക",
+        hint: "സംസ്ഥാനം തിരഞ്ഞെടുക്കുകയോ ഭൂപടത്തിൽ തൊട്ട് പാടം പിൻ ചെയ്യുകയോ ചെയ്യുക.",
+        allIndia: "🇮🇳 മുഴുവൻ ഇന്ത്യ (എല്ലാ സംസ്ഥാനങ്ങളും)",
+        myLoc: "📍 എന്റെ സ്ഥാനം",
+        reset: "🇮🇳 മുഴുവൻ ഇന്ത്യ",
+        none: "സ്ഥലം തിരഞ്ഞെടുത്തിട്ടില്ല — ഭൂപടത്തിൽ ടാപ്പ് ചെയ്യുക.",
+        selected: "തിരഞ്ഞെടുത്ത പാടം",
+        showOnMap: "📍 ഭൂപടത്തിൽ കാണുക",
+        locLabel: "സ്ഥാനം",
+        locUnsupported: "ഈ ബ്രൗസറിൽ GPS ലഭ്യമല്ല.",
+        locDenied: "സ്ഥാനം ലഭിച്ചില്ല. ഭൂപടത്തിൽ ടാപ്പ് ചെയ്യുക.",
+        locFound: "നിങ്ങളുടെ സ്ഥാനം ഭൂപടത്തിൽ പിൻ ചെയ്തു!",
+        fallback: "ഭൂപടം ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല."
+      },
+      pa: {
+        quickBtn: "🗺️ ਭਾਰਤ ਦਾ ਨਕਸ਼ਾ",
+        heading: "🗺️ ਪੂਰੇ ਭਾਰਤ ਦੇ ਨਕਸ਼ੇ ਤੇ ਖੇਤ ਚੁਣੋ",
+        hint: "ਕੋਈ ਵੀ ਰਾਜ ਚੁਣੋ ਜਾਂ ਨਕਸ਼ੇ ਤੇ ਟੈਪ ਕਰਕੇ ਆਪਣੇ ਖੇਤ ਦੀ ਪਿੰਨ ਲਗਾਓ।",
+        allIndia: "🇮🇳 ਪੂਰਾ ਭਾਰਤ (ਸਾਰੇ ਰਾਜ/UT)",
+        myLoc: "📍 ਮੇਰੀ ਲੋਕੇਸ਼ਨ",
+        reset: "🇮🇳 ਪੂਰਾ ਭਾਰਤ",
+        none: "ਹਾਲੇ ਕੋਈ ਥਾਂ ਨਹੀਂ ਚੁਣੀ — ਨਕਸ਼ੇ ਤੇ ਟੈਪ ਕਰੋ।",
+        selected: "ਚੁਣਿਆ ਖੇਤ",
+        showOnMap: "📍 ਨਕਸ਼ੇ ਤੇ ਦੇਖੋ",
+        locLabel: "ਸਥਾਨ",
+        locUnsupported: "ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ GPS ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
+        locDenied: "ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ। ਨਕਸ਼ੇ ਤੇ ਟੈਪ ਕਰੋ।",
+        locFound: "ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਨਕਸ਼ੇ ਤੇ ਪਿੰਨ ਹੋ ਗਈ!",
+        fallback: "ਨਕਸ਼ਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।"
+      }
+    };
+
+    function mt(key) {
+      const pack = MAP_I18N[currentLang] || MAP_I18N.en;
+      return pack[key] || MAP_I18N.en[key] || key;
+    }
+
+    let indiaMap = null;
+    let selectedPinMarker = null;
+    let savedPlotLayer = null;
+    let selectedPlot = null; // { lat, lng, state_name, location_label }
+
+    function findNearestState(lat, lng) {
+      let best = INDIA_STATES[0];
+      let bestDist = Infinity;
+      for (const s of INDIA_STATES) {
+        const d = (s.lat - lat) ** 2 + (s.lng - lng) ** 2;
+        if (d < bestDist) {
+          bestDist = d;
+          best = s;
+        }
+      }
+      return best.name;
+    }
+
+    function formatCoord(lat, lng) {
+      const ns = lat >= 0 ? "N" : "S";
+      const ew = lng >= 0 ? "E" : "W";
+      return `${Math.abs(lat).toFixed(4)}° ${ns}, ${Math.abs(lng).toFixed(4)}° ${ew}`;
+    }
+
+    function populateStateSelector() {
+      const sel = document.getElementById("map-state-select");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">${escapeHtml(mt("allIndia"))}</option>` +
+        INDIA_STATES.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join("");
+      if (prev) sel.value = prev;
+
+      if (!sel.dataset.bound) {
+        sel.dataset.bound = "1";
+        sel.addEventListener("change", () => {
+          const stateName = sel.value;
+          if (!stateName) {
+            resetIndiaView();
+            return;
+          }
+          const st = INDIA_STATES.find(x => x.name === stateName);
+          if (st) {
+            ensureIndiaMap();
+            if (indiaMap) indiaMap.setView([st.lat, st.lng], st.zoom);
+            selectPlotLocation(st.lat, st.lng, st.name, st.name, false);
+          }
+        });
+      }
+    }
+
+    function updateSelectedMapBar() {
+      const bar = document.getElementById("map-selected-bar");
+      if (!bar) return;
+      if (!selectedPlot) {
+        bar.textContent = mt("none");
+        return;
+      }
+      bar.innerHTML = `<strong>${escapeHtml(mt("selected"))}:</strong> ${escapeHtml(selectedPlot.location_label || selectedPlot.state_name)} (${escapeHtml(formatCoord(selectedPlot.lat, selectedPlot.lng))})`;
+    }
+
+    function selectPlotLocation(lat, lng, stateName = null, label = null, pan = true) {
+      const rLat = Number(lat.toFixed(5));
+      const rLng = Number(lng.toFixed(5));
+      const resolvedState = stateName || findNearestState(rLat, rLng);
+      const resolvedLabel = label || resolvedState;
+      selectedPlot = { lat: rLat, lng: rLng, state_name: resolvedState, location_label: resolvedLabel };
+
+      const sel = document.getElementById("map-state-select");
+      if (sel) sel.value = resolvedState;
+
+      if (indiaMap && typeof L !== "undefined") {
+        if (!selectedPinMarker) {
+          selectedPinMarker = L.marker([rLat, rLng], { draggable: true }).addTo(indiaMap);
+          selectedPinMarker.on("dragend", () => {
+            const pos = selectedPinMarker.getLatLng();
+            selectPlotLocation(pos.lat, pos.lng, null, null, false);
+          });
+        } else {
+          selectedPinMarker.setLatLng([rLat, rLng]);
+        }
+        selectedPinMarker.bindPopup(`<strong>${escapeHtml(resolvedLabel)}</strong><br/>${escapeHtml(formatCoord(rLat, rLng))}`).openPopup();
+        if (pan) indiaMap.panTo([rLat, rLng]);
+      }
+      updateSelectedMapBar();
+    }
+
+    function ensureIndiaMap() {
+      const el = document.getElementById("india-map");
+      if (!el) return;
+      if (typeof L === "undefined") {
+        el.innerHTML = `<div class="map-fallback">${escapeHtml(mt("fallback"))}</div>`;
+        return;
+      }
+      if (!indiaMap) {
+        indiaMap = L.map("india-map", {
+          center: INDIA_CENTER,
+          zoom: 4.5,
+          minZoom: 4,
+          maxZoom: 18,
+          maxBounds: INDIA_BOUNDS,
+          maxBoundsViscosity: 0.7
+        });
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 18,
+          attribution: "&copy; OpenStreetMap"
+        }).addTo(indiaMap);
+        savedPlotLayer = L.layerGroup().addTo(indiaMap);
+        indiaMap.on("click", (e) => {
+          selectPlotLocation(e.latlng.lat, e.latlng.lng, null, null, false);
+        });
+      }
+      setTimeout(() => {
+        if (indiaMap) indiaMap.invalidateSize();
+      }, 80);
+    }
+
+    function renderSavedPlotMarkers(fields) {
+      if (!savedPlotLayer || typeof L === "undefined") return;
+      savedPlotLayer.clearLayers();
+      (fields || []).forEach(f => {
+        if (typeof f.latitude !== "number" || typeof f.longitude !== "number") return;
+        const color = f.flood_prone ? "#ea580c" : "#1f7a44";
+        const marker = L.circleMarker([f.latitude, f.longitude], {
+          radius: 9,
+          fillColor: color,
+          color: "#ffffff",
+          weight: 2,
+          fillOpacity: 0.92
+        });
+        const loc = f.location_label || f.state_name || formatCoord(f.latitude, f.longitude);
+        marker.bindPopup(`<strong>${escapeHtml(f.field_name)}</strong><br/>${escapeHtml(f.crop)}<br/><small>${escapeHtml(loc)}</small>`);
+        marker.addTo(savedPlotLayer);
+      });
+    }
+
+    function resetIndiaView() {
+      ensureIndiaMap();
+      if (indiaMap) indiaMap.setView(INDIA_CENTER, 4.5);
+    }
+
+    function useMyLocation() {
+      if (!navigator.geolocation) {
+        showToast(mt("locUnsupported"));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          ensureIndiaMap();
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          if (indiaMap) indiaMap.setView([lat, lng], 13);
+          selectPlotLocation(lat, lng, null, null, false);
+          showToast(mt("locFound"));
+        },
+        () => showToast(mt("locDenied")),
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function openIndiaMap() {
+      showTab("fields");
+      ensureIndiaMap();
+      setTimeout(() => {
+        const sec = document.getElementById("india-map-section");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    }
+
+    function showPlotOnMap(lat, lng, label) {
+      ensureIndiaMap();
+      if (indiaMap) {
+        indiaMap.setView([lat, lng], 11);
+        L.popup().setLatLng([lat, lng]).setContent(`<strong>${escapeHtml(label)}</strong><br/><small>${escapeHtml(formatCoord(lat, lng))}</small>`).openOn(indiaMap);
+      }
+      const sec = document.getElementById("india-map-section");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function applyMapLanguage() {
+      const quick = document.getElementById("btn-map-quick");
+      if (quick) quick.textContent = mt("quickBtn");
+      document.getElementById("map-heading").textContent = mt("heading");
+      document.getElementById("map-hint").textContent = mt("hint");
+      document.getElementById("btn-my-loc").textContent = mt("myLoc");
+      document.getElementById("btn-reset-india").textContent = mt("reset");
+      populateStateSelector();
+      updateSelectedMapBar();
+    }
+
     /* ---------- Render Helpers ---------- */
     function renderLocalizedAdvice(state) {
       const box = document.getElementById("advice-output");
@@ -1739,6 +2245,7 @@
       if (lastAdviceState) renderLocalizedAdvice(lastAdviceState);
       if (lastFollowUpState) renderLocalizedFollowUpAdvice(lastFollowUpState);
 
+      applyMapLanguage();
       loadFields();
       refreshCycloneBanner();
       if (currentTab === "weather") loadWeather();
@@ -1761,6 +2268,7 @@
       document.getElementById("speak-heading").textContent = tab === "problem" ? t("probHeading") : t("speakHeading");
       document.getElementById("speak-subtitle").textContent = tab === "problem" ? t("probSub") : t("speakSub");
 
+      if (target === "fields") ensureIndiaMap();
       if (target === "fields" || target === "speak" || target === "weather") loadFields();
       if (target === "weather") loadWeather();
       if (target === "history") loadBriefing();
@@ -1882,6 +2390,7 @@
         sel.innerHTML = opt;
         cycSel.innerHTML = opt;
         list.innerHTML = `<p class="muted">${escapeHtml(t("noFields"))}</p>`;
+        renderSavedPlotMarkers([]);
         return;
       }
 
@@ -1890,15 +2399,31 @@
         sel.innerHTML += opt;
         cycSel.innerHTML += opt;
         const floodBadge = f.flood_prone ? `<span class="tag warn">${escapeHtml(t("floodBadge"))}</span>` : "";
+        const hasCoords = typeof f.latitude === "number" && typeof f.longitude === "number";
+        const locText = hasCoords
+          ? `${f.location_label || f.state_name || ""} (${formatCoord(f.latitude, f.longitude)})`
+          : (f.state_name || "");
+        const locLine = locText
+          ? `${escapeHtml(mt("locLabel"))}: ${escapeHtml(locText)}` +
+            (hasCoords ? ` <button type="button" class="chip" data-map-lat="${f.latitude}" data-map-lng="${f.longitude}" data-map-lbl="${escapeHtml(f.field_name)}">${escapeHtml(mt("showOnMap"))}</button>` : "") +
+            `<br/>`
+          : "";
         list.innerHTML += `
           <div class="memory-item">
             <strong>${escapeHtml(f.field_name)}</strong> ${floodBadge}<br/>
             ${escapeHtml(t("cropLabel"))}: ${escapeHtml(f.crop)} | ${escapeHtml(t("soilLabel"))}: ${escapeHtml(f.soil_type)}<br/>
+            ${locLine}
             ${escapeHtml(t("sowingLabel"))}: ${escapeHtml(f.sowing_date)}<br/>
             ${escapeHtml(t("prevDamageLabel"))}: ${escapeHtml(f.earlier_damage || t("none"))}
           </div>
         `;
       });
+      list.querySelectorAll("button[data-map-lat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          showPlotOnMap(Number(btn.dataset.mapLat), Number(btn.dataset.mapLng), btn.dataset.mapLbl);
+        });
+      });
+      renderSavedPlotMarkers(data.fields);
     }
 
     async function addField() {
@@ -1910,7 +2435,7 @@
         await apiSaveConsent({
           farmer_id: FARMER_ID,
           farmer_name: "রতন (Ratan)",
-          district: "South 24 Parganas",
+          district: (selectedPlot && selectedPlot.state_name) || "South 24 Parganas",
           consent_given: true
         });
         await apiAddField({
@@ -1920,7 +2445,11 @@
           sowing_date: document.getElementById("new-sowing").value,
           soil_type: document.getElementById("new-soil").value.trim() || "Loamy",
           earlier_damage: document.getElementById("new-damage").value.trim() || null,
-          flood_prone: document.getElementById("new-flood-prone").checked
+          flood_prone: document.getElementById("new-flood-prone").checked,
+          state_name: selectedPlot ? selectedPlot.state_name : null,
+          location_label: selectedPlot ? selectedPlot.location_label : null,
+          latitude: selectedPlot ? selectedPlot.lat : null,
+          longitude: selectedPlot ? selectedPlot.lng : null
         });
         document.getElementById("new-field-name").value = "";
         document.getElementById("new-damage").value = "";

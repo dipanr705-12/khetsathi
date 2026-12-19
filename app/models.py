@@ -21,6 +21,10 @@ class FieldCreate(BaseModel):
     soil_type: str = Field(..., min_length=1)
     earlier_damage: Optional[str] = None
     flood_prone: bool = False
+    state_name: Optional[str] = None
+    location_label: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
 
 
 class FieldRecord(FieldCreate):
